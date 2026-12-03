@@ -1,0 +1,682 @@
+<meta charset="utf-8">
+<title>Naked Capitalism Audio Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Naked Capitalism (2019 theme, Twenty Twelve child) single post. 1080px .pure-g container (30px side padding), 17/24 content column with 55px right margin, 7/24 right rail; stacked below 768px. */
+:root{
+  color-scheme: light;
+  --brand:#E86530;          /* nc-orange: titles, links */
+  --ink:#333333;            /* body text */
+  --grey:#666666;           /* widget titles, topics */
+  --lt-grey:#999999;        /* tagline */
+  --nav:#CCCCCC;            /* nav bar */
+  --dots:#CCCCCC;
+  --bg:#FFFFFF;
+  --wave-off:#C9CBD3;
+  --fp-bg:#1E1E21;
+  --fp-line:#46464C;
+  --fp-text:#FFFFFF;
+  --fp-muted:#B8B8BF;
+  --fp-label:#FF9A6B;
+  --warn-bg:#000000;
+  --warn-fg:#FFD400;
+  --font:Optima,Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --gutter:30px;
+  --stack-h:40px;
+  --fp-bottom:16px;
+}
+@media (max-width:767px){:root{--gutter:20px}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:18px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:100;background:var(--warn-bg)}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand);text-decoration:underline}
+img{max-width:100%;display:block}
+h1,h2,h3,h4,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.wrap{width:100%;max-width:1080px;margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+
+/* ---------- Disclaimer (sticky) ---------- */
+.top-stack{position:sticky;top:env(safe-area-inset-top,0px);z-index:60}
+.disclaimer{background:var(--warn-bg);color:var(--warn-fg);font-family:var(--ui);font-size:13px;line-height:1.4;font-weight:700;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));letter-spacing:.01em}
+
+/* ---------- Masthead ---------- */
+.site-header{padding-top:18px;margin-bottom:27px}
+.site-title{display:block;margin-bottom:26px}
+.site-title a{display:block;width:335px;max-width:100%}
+.site-title img{width:335px;height:auto;max-width:100%}
+.sub-mast{margin:0 0 18px;overflow:hidden}
+.site-description{font-size:18px;font-weight:400;line-height:18px;color:var(--lt-grey);margin:0}
+.main-nav{background:var(--nav)}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.main-nav a{display:inline-block;padding:10px 30px;text-transform:uppercase;color:var(--ink);font-size:14px;line-height:18px}
+.main-nav a:hover{background:#666;color:#fff;text-decoration:none}
+.menu-btn{display:none;width:100%;align-items:center;gap:10px;color:var(--ink);background:var(--nav);padding:15px 18px;font-size:18px;line-height:18px;text-align:left}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{background:#999}
+.menu-btn svg{width:18px;height:14px;flex:0 0 auto}
+.mobile-menu{background:#333}
+.mobile-menu ul{list-style:none;margin:0;padding:0}
+.mobile-menu a{display:block;line-height:27px;padding:14px 18px;font-size:18px;color:#fff;border-bottom:1px dashed #666}
+.mobile-menu a:hover{background:var(--brand);text-decoration:none}
+@media (max-width:1024px){
+  .menu-btn{display:flex}
+  .main-nav{display:none}
+  .site-title{margin-bottom:9px}
+  .sub-mast{margin:9px 0}
+  .site-description{line-height:27px}
+  .site-header{border-bottom:1px dotted var(--dots)}
+}
+@media (min-width:1025px){.mobile-menu{display:none!important}}
+@media (max-width:480px){.site-title a,.site-title img{width:260px}}
+
+/* ---------- Main grid ---------- */
+.site-main{display:flex;flex-wrap:wrap;align-items:flex-start}
+#primary{width:70.8333%;min-width:0}
+#content{margin-right:55px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px dotted var(--dots)}
+#secondary{width:29.1667%;min-width:0;padding-bottom:40px}
+@media (min-width:768px){#secondary{width:28.1%}}
+@media (max-width:767px){
+  #primary,#secondary{width:100%}
+  #content{margin-right:0}
+  #secondary{padding-bottom:18px;margin-bottom:18px;border-bottom:1px dotted var(--dots)}
+}
+
+/* Recent items */
+.front-recent-widget{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dotted var(--dots)}
+.front-recent-widget h2{font-size:22px;line-height:27px;font-weight:400;color:var(--grey);margin-bottom:9px}
+.frp-widget{margin:0;padding-left:20px;list-style:disc}
+.frp-widget li{font-size:15px;line-height:18px}
+
+/* ---------- Post ---------- */
+.entry-title{font-size:22px;line-height:27px;font-weight:700;margin:0}
+.entry-title a{color:var(--brand)}
+.single-title-meta{margin-bottom:18px;font-size:14px}
+.entry-content{font-size:16px;line-height:23px;color:var(--ink)}
+.entry-content p,.entry-content ul{margin:0 0 18px}
+.entry-content ul{padding-left:40px;list-style:disc}
+.entry-content blockquote{margin:0 30px 18px}
+.entry-content blockquote p{margin:0 0 18px}
+.entry-content .tw-src{font-size:14px;color:var(--grey)}
+.entry-content figure{font-size:14px}
+.entry-content table a{text-decoration:none}
+@media (max-width:767px){
+  .entry-content blockquote{margin:0 10px 18px}
+  .entry-content ul{padding-left:20px}
+}
+
+/* ---------- Instaread inline player ---------- */
+.ir-player{width:100%;max-width:100%;text-align:left;background:#fff;border:1px solid #E3E5EA;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:16px;font-family:var(--ui);margin:0 0 36px;line-height:normal}
+@media (max-width:767px){.ir-player{margin-bottom:28px}}
+.ir-main{flex:1 1 auto;min-width:0}
+.ir-title{font-size:14px;line-height:18px;font-weight:700;color:#141416;margin-bottom:6px}
+.ir-row{display:flex;align-items:center;gap:12px}
+.ir-play{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,filter .15s}
+.ir-play:hover{filter:brightness(1.08)}
+.ir-play:active{transform:scale(.95)}
+.ir-play svg{width:16px;height:16px}
+.ir-wave{position:relative;flex:1 1 auto;min-width:0;height:40px;cursor:pointer;touch-action:none}
+.ir-bar{position:absolute;top:50%;width:2px;border-radius:2px;background:var(--wave-off);translate:0 -50%;transition:background-color .12s}
+.ir-bar.on{background:var(--brand)}
+.ir-bar.live{animation:irPulse .6s ease-in-out infinite alternate}
+@keyframes irPulse{from{scale:1 1}to{scale:1 .55}}
+.ir-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-left:56px}
+.ir-time{font-size:11px;line-height:14px;color:#6B6F7B;font-variant-numeric:tabular-nums}
+.ir-mark{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:12px;color:#6B6F7B;font-weight:500}
+.ir-mark img{width:auto;height:11px}
+.ir-ad{flex:0 0 auto;width:clamp(96px,30%,210px);display:flex;flex-direction:column;gap:4px}
+.ir-ad span{font-size:11px;line-height:14px;color:#8A8E99}
+.ir-ad img{width:100%;height:auto;border-radius:4px}
+@media (max-width:479px){
+  .ir-player{padding:12px;gap:12px}
+  .ir-row{gap:8px}
+  .ir-foot{padding-left:52px}
+}
+
+/* ---------- Floating player ---------- */
+.fp{position:fixed;left:50%;bottom:var(--fp-bottom);z-index:80;width:min(620px,calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));translate:-50% calc(100% + var(--fp-bottom) + 24px);transition:translate .35s cubic-bezier(.2,.8,.2,1),bottom .2s;background:var(--fp-bg);color:var(--fp-text);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:10px 14px;display:flex;align-items:center;gap:12px;font-family:var(--ui);line-height:normal}
+.fp.show{translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.fp{transition:none}}
+.fp-play{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.fp-play svg{width:15px;height:15px}
+.fp-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.fp-top{display:flex;align-items:baseline;gap:10px;min-width:0}
+.fp-label{flex:0 0 auto;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fp-label)}
+.fp-mq{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:14px;line-height:18px;font-weight:700}
+.fp-mq span{display:inline-block;will-change:transform}
+.fp-mq.scroll span{animation:fpMq var(--mq-d,10s) linear infinite alternate}
+@keyframes fpMq{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--mq-shift,0px))}}
+@media (prefers-reduced-motion:reduce){.fp-mq.scroll span{animation:none}.fp-mq{text-overflow:ellipsis}}
+.fp-bot{display:flex;align-items:center;gap:10px}
+.fp-track{position:relative;flex:1 1 auto;height:16px;cursor:pointer;touch-action:none}
+.fp-track::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:var(--fp-line)}
+.fp-fill{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:var(--brand);width:0}
+.fp-knob{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--brand);left:0}
+.fp-time{flex:0 0 auto;font-size:12px;line-height:16px;color:var(--fp-muted);font-variant-numeric:tabular-nums}
+.fp-skip{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1.5px solid #6B6B72;color:var(--fp-text);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.fp-skip:hover{border-color:var(--fp-text)}
+.fp-close{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--fp-muted)}
+.fp-close:hover{color:var(--fp-text)}
+.fp-close svg{width:16px;height:16px}
+@media (max-width:479px){
+  .fp{padding:8px 10px;gap:8px}
+  .fp-play{flex-basis:36px;width:36px;height:36px}
+  .fp-skip{flex-basis:32px;width:32px;height:32px;font-size:11px}
+  .fp-label{display:none}
+  .fp-time{font-size:11px}
+}
+
+/* ---------- Demo badge ---------- */
+.demo-badge{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-fg);border-radius:6px;font-family:var(--ui);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;padding:7px 10px;pointer-events:none}
+
+/* ---------- Right rail ---------- */
+#secondary .widget{margin-top:18px;padding-top:18px;border-top:1px dotted var(--dots)}
+#secondary .widget:first-child{margin-top:0;padding-top:0;border-top:0}
+.widget-title{font-size:18px;line-height:18px;font-weight:700;text-transform:uppercase;color:var(--grey);margin:0 0 9px}
+.searchform{display:flex;gap:4px;align-items:center}
+.searchform input{border:1px solid #CCC;width:60%;padding:5px;font:inherit;font-size:14px}
+.search-btn{opacity:.9;font-size:13px;padding:6px 13px;color:#7C7C7C;background:linear-gradient(#F4F4F4,#E6E6E6);border:1px solid #D2D2D2}
+.search-btn:hover{opacity:1}
+.decent-nc-comments ul{list-style:none;margin:0;padding:0}
+.decent-nc-comments li{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dotted var(--dots)}
+.decent-nc-comments li:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.comment-author{font-weight:700;color:var(--ink)}
+.comment-link a{font-weight:700}
+.comment-excerpt{display:block}
+.widget_categories ul{list-style:none;margin:0;padding:0}
+.widget_categories li{color:var(--grey);font-size:14px;line-height:27px}
+.widget_categories li a{color:var(--grey)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--brand);color:#fff}
+.site-footer .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:40px;padding-bottom:112px}
+.foot-brand img{width:260px;height:auto;max-width:100%}
+.foot-copy{font-family:var(--ui);font-size:14px;line-height:20px;color:#fff}
+</style>
+
+<div class="top-stack" id="topStack">
+  <div class="disclaimer" role="note">⚠ DISCLAIMER: This webpage is a clone for DEMO purposes only. There is no audio — only the audio player interface is shown.</div>
+</div>
+
+<header class="site-header wrap" id="masthead">
+  <span class="site-title"><a href="https://www.nakedcapitalism.com/" title="naked capitalism" aria-label="naked capitalism home"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaMAAAAyCAYAAADx2LSmAAAivklEQVR42u1deXBd1Xn/SU96T/tuWYtlyfKGvK94AbMYGwgBg6EkUELCJE2TaSbN1qRN2v7RJt3SzLTJNAkNCSnQpEAIDSEBHIPNamOwsQ0y3i0v2m1ZkrWv7h/nd6qPyz3n3ve0WJLvN6ORrXffvfd859u3E7d582YEEEAAAQQQwKWE+AAFAQQQQAABBMoogAACCCCAyx4SAhQEEMBlAWUAigBkARgA0ALgBICzAWqihiIA5QAy+P8mANUAagLUBMoogAACMEM2gI8BuBvAAgC9APYDeBDAK4EQjQpmANgA4LMAFvJvewA8DuBRABcCFMUGoYqKigALymqcCSAHQCeAPvFZLoAlADIBdDg+m+wwH8AsAAUAUgCcF59NBzAPQAmAVgq4AMYfFAP4IoBPA5gNIBFAmHu6BkAdgCoA3ZNYecyASkm0uSjp+TTK/SiRXAD3AfgG5UUigBCAqfx/BMCBSYzLwDMaRcgik14NIA/ARQrWcwC6qIDyAKQD6AfwbQA7qLAmM8wE8HUKryTipRdAO/+dQIGWwut/DeB3AI4ELDXuYA4FaDH3TEMSgEIAGwGcAvAHn/dLIX0AQA9UiKppnCrhB8jbqXzXHq61EyrEVsr1VAL4jQ8crANwLZVPogOX5QDuBbAFQHNAdoEyisVquocWfir/NkgLqod/SxXXlzO8MZmV0VQAawFspuWY6OM7F8jQgTIaX5AHYBrp3A0SqVhKfdyrAMAyAKvpDYMGymEA2wHsHWdr3wDgVgAr6b1oOEveTmEkBFRMft5/NqMobjyRzM+K6Wm2BOQXKCNEEUefDmCuQ+HE0yNyg3QS3WSGXACLolBEWoGlBew07iDkYw8TfMqBxfQ0bnXwwLv8Pd6U0Roq2ZDj71MMSjnkE59e14UBxAWkh6C0O8q1h6HCTgEMQRx/ArxMfGgH0AiV6xw0XNPIHy9YCpU7dRpjOYwYXA6Gdj1USNINlwPEcz09rwACZeQbmgAcg8oR9QWk8P9wBsA2qNDbQICOCQ0dAA5BVXq1GJTVSwB2TsK1v4+Rz91sA/A6VD7ZTVH9CsBxTP6cchCmGwU4DuDPoWK9WVClmndd5ji5AOAdAF+CSnCH+XslgCuDRukJB8cAfJ+KaQNUdWQf//4UgOcA1E7Cdf8vDavpUHmcq8nfScO452kAT9NIu4O4BICDxOMjABoCkguUUayC9xmoJrYUANcDWMX/X85Ctx6qOi4dKp5eQit6eaCMJiS8B+AxqOKbQgrTOnpEk7XopIqeUSqVUQuNzqRh3vcAFftR3neQynwvVDFHACOsjHQ5c4guaQ//HaGl3EsrAY7EYAE9jBSRj+kmITRBlUy3IbZig1yo+HQEKlnufHddutnO59WTaPxArSgHrYZKyMf7LB9N5rWDUOXf7SLfEkc8yOR+Fy02+Lx/LlS1TwrXLkMsHVxrY4zVOylcaz73LUxB1cv71QE4yXcu52eJl5Bep5A2M4jTiEgo90OFXNtIa9Fa+wXEdSrxko4P5wR6GYJpp6A775PG8kTlVoeDn5L4txpHEclUfidVlGRr2j7ng4amcg3xIvxa5aDJAV7TZqCNLCEHpolSfjjKmgug+nX6Be0Pkm68GmozuK+5Qm5EXHi7k7LkAnnbT19QC386uAc9w6hKzCIu+7j3zwo8Rbj2jCiaXrPFutPFmvu51mbScQ33skQUX9SQL53PKqE86hOfyfdrcux1Ovc1V9BZv+ChGsN6ivhOmbx/SOxTK73DkyOhjDKgaukX8OXqefNkMU6kAcDPibAULuhKqJ6FJbRAMkjsjVBlv69jKOYaDUyHquS5ipZ5Ae/vrN46y2edZJhpK62XeoxeH8PtQiH1ihErAwK/2VDlsyFhsW2jhWVj0HKGFtZAlZTOIFNoOAUVZnwHqrT27ShHu2QAqABwM4AboCroMknITbSmfwPgNTJH6BIqoXSufQ1U2bluxs13COpK4uR1ALsYivIyflLpLVxNGivjzyzHdXJ/jwPYDeAtqNxEi0f7wJX0uHXYrJnvPZX0fAzAi/RSSqDKp2+ACo3OIA0NkrYrud9bSUtu+YkS8nAFaXOQ+9nO52Zzfe2MDOyBe6/ZtaTDFADrSetugvoqqHB3p1BG3TRmnrUIpjKoala9r9OJD2c1q1a+dVzHNuKhdoz6la4mfyRTODeIog+tJNqgplns9Fmxuoo4XQ3VCzZFGKtVAPYBeAPA83z+x3l9HPnyu44KxkUMw04jPWr5UsrnOd+vgDL+DuJ/FmVCO+XmToY694o+shSu93rS50LShzZQm3n9iwBeoKfYORxl9FUAm0SFzCCFazwFUhyJ4wgffDWATxKpYYe1GqLAWEeGvBbAvzEE5Mdq3wjgT6mMpCUcMmxwFt97HYDPkREeoUAdSZjLNX+aBKpLOS+6FEPEO/Dcwc2832BVl0E1z/0R/x3hZie4WCf5AFZAjXp5Byo3sMeHAJ7Bd7+TzBYRQj1ExlhH5f8u8Vd/iUJ0U4grHaNPJy4SHSW0KVB9MAsBfIT0+QzUyJsWize0mbRS4kFfCYLGFgK4hZbjFgB/b7Agp1JI3y08rX7ylOQnbY1mcF/upscRFvsez3csJK/dDuBHVErO9f0NBdcUgaN+UQUmabKd65BG2yzS4Od4XbyLt+Lco/scBS+6UXoZgB9SeUu4E8AnKD80/ZlwnyOMp6v4bi8x9Lgdo9uHuBnANx30JnEZIn6ayK/HPIzCmVCjhO6mIg87mpEjND5LAdwI4DPk8zxx3W1QRSl7xaSUH1GpRRxySL9fC1Q/5THKr3uhyvRzHHSWwvvNJp09BDXmqJM8eL+YSJPg2K9MGhXLibeHAPzCr0JyU0b3k4lSLd/rJVN+lgpmkQhDwFCbn8SX/Cqtpt0WIZFHgf0lIjDThyCM508iFUQGgI+KDX5xBIk0k4yR4yAkP5DKNS1yaaCdB+DPaHWUevQ0JYq1plJZZ1H5/t7CEGUAvkJCn+Hy/vFi35KgSnoLKSzHOse4lkJuvQgTxXuU6oeJj4VUANOppA+7KPNPUSjM9ZFLkHjRz0jm91IA/LNL6HoNDakCH57lLeSlmx0esNueRyjk/4p/304DMYUCaQXXHfZJy8kuNDLbwtNuPJ5qKHcudwl53g/VbH6lZa1ue6vDgmk0ONJIl7sxetMrNvp8xwHKTds+L6KHcw/pL9GHHEtz9EHp8GefoOMN3K9cC38MUKn9MQ3N1Qa6lHw0lwZDBb+/jsrUJI/juT9JlGX3U2b8OFZl5KdnIJladb4hZGYj/JV8yTqLMiqhtb/cICR6GaaqF53P2S6ILeBGNY2wMjrPMMF6YTkiCsZNFv08UhF9nngtijI3E6LgWEvldgGq6sdNyd9HgVfm8xmZIr8wlp7RKjLu5ihyeE6lP4cMWkkGlspiNWljgQEPHQwJ9ZKJi8SUZpkvKeU7Pk+8tzjoL91niHMt11jsUzhn0EL9BBXRduG9ZURhJLl5IwMjWNbf7+hZm0qvaA151g3vDdyrDJHTCDneuYA4u5uy4OwojQsrjOL6RAudppLm7vA58UIKd+feNGIo/5VMHEU8eCTC594bhaGRSmOqXCjbxCj4bylDd68wnB21MjrMxYVFwjrkoow2Cdc6GkimFfi0JW9SCOA6C0OdJvPvJrMvE9azE1mlROh0F8s1Vqil97HcwlSw9H5UUxl3iHDAR6koMl1wWsdQShOZO5vfyXXgKExrs5Y5kxpHGGsOLaMSC1F1ixxRmhBWoTEOzd1MOrEJA90jlmQwiBIptG4iM8j9X06acMNDF1Re6GH+u4yCZJWLlayfsZKhwRZHVWILFVoC75VsEBrTXfahhwZLssWK3giVLzwm5sQ1kRdC5OGkGEqY99EijlApZBk89UGG+upcPuuBmuXYKGiwiAZAtqXPbSuANykwl5DH5hlC87cA+NkoKaMW8tA8B85j4YXplFPzDMa1Poaij4I8m4ZJnAu9XKAc0LRazT1I4/cHXDxVbThFojTs0oYxXSWNMmc9DYaOaJXRQ4xHTyGScl3cuXgHYfYRGT1ikGaKwXUPkaHLSJi1BiGSYXnvXVA9Eq+JBPf3GUvNM1g4C0ZQGXXS2v4vbrCJsfpILB2Ccc9A9SRUOdz3z4qKHcnovVDJwKe47iYKxT+hICpxfCePgvE2qHyJ9DZvZj4gbBEqp6ESmGl0yfO4j2OpjK4nAc8yvGcvGXI/fxeQyU37IOepQdBM2OL57iQvyHf6BnHoBleQVyTs5F4Ukh/OMfSRZhEIg0IZ1vEdy8krIZfvJUPlUfSwz31QBRx6kG0/3y0uCiF0nMZiDXGrBUq5QeFUQeVvnBZ8G9Tw0TNC3mSJ6tN4Qxn6TzE0ZqgYwBfExHGngC1zwftIwRHy3kxh7OVYxoXBY4LFXJgb8H/DnzbS6lXk4WKP6EstlfeNQtYM0AAPuURkpGzS1ccDXFuyRyhcTpro5j1CYkxavCHfdyVU7ihqZfQTqIRVPBngNgBf81AOJ2idbCVil9ACvwf2A6qyDcpIh8EWGhbY4TiyoI2MX2FQRmmjMLIkjQQwBfZpBk9xI1ooGAYcHdyL6AWWuay1kxbiQ44qnV20hnowVEQBR8z/VocyKuXfTEqli8r1UVoxeo8+A9UIXDyGymiTwYLU3tAuqKKB02SKAiqJf7EUtzhxdAgqeT7dEFrqdBHQz3HPTZ5NluNvDXynH4gRS48xvJRqsca3AvhXri+R/PRdCsUkw9y4BRRmAPAdfj+OofRHGGqMj1IQV1NGLCdNlRve923KDTfF2uGw6PXUE1PYt9dxBEMNZcFhrtHNuC3zUTiAGHuVHgbwJP9/FVSecRNiK4Yw8dAhAH8tJkbsh6qk2859LPXYu/f5XgkixP1j7rmJ308xuvQo6XQmQ3ibPWRaDdSU/icou6cC+DIN43xDuG6mn3yz2wVtGKrGGqSi6bfcYzfUGIwnhOfRLiorig0ImWKxME5SMH6L14WENq+l638CH65cyoJ53tpIJd/DtHLu4QZkGUJdr9C6fNmjsXC2JW/RScvylIEoaigMkl0UZQkV8zkSRCmfZRri+CRUKeceR0ntY8T/FzC2ZyhlGvC6C8C/03LuEHs/xbK2Vpcek5eI9xKHAdONoY56J06nxZAvuIAPVtrVcV9TDQbBAQD/KDwDTfffBvBPhgncuY5IQ4vjszrSaWIMEQAtEwYslnIP/PcPNgH4H6ihq/NcGkrfdulNyjQIurFo3u8QdFY1DIVnG8aqj+XYLfDeSbx+h7haIXK3R0jTcPCqDA/XG/Lomh+eg6rAOyyMihwadjZl+zh/dNn2Gaiq1XzKQxj60EIY5gQGHTIYtFTVvc2XkSGwZiLsoEU7RywveIZaW1ee5YvyyR0MQ5wVXsByWrmFoywow4xfr4Sq5pnmWIM+fuJpAL+F6kOp9XF20HzDZ0m0cnINB3atNVjKIaGQOimI8gyx3wEaDy/QInMzNmZAVfjNGeUihmwyXa5BcNaR3nY4LO5+j/LRSny43+wwFXADPfBcMv8JGhJ7RTivjB7R+hFYf6/FuKunsn0XH+6hexGqwKXAxfjQ4aOpLvR20dH/c6mhk7zRzb2eyvfXEyG2O3KpK4n3rHHw7j0ehrkN+mCegVlK76KScrSJyqGBtNhF7zifuNnq0Ux80YMfjpDODjuckMOU2ZsMcqKGe7TXRUZcb1BGIUsIb0QtihYu4LDBojhBJYEYZ2r9gKG3UiqmbrqkGbxvPuOwNzJUkTnKxFhBZbTKYKn1U6A8So8IPipOplmUaMYwZuUl8B2Pi7yfiUnOQOWJmi1h2DepOEdTGUWoGFItYZNKFyv8LBmikgo4TXjotRR+VS73e5nW+Dx6FRGGpnTPyDxRAHMthedoQp3lKIYmCpG5hkKCTNLReDvKAYYiqToK2tl8d53AD0GVEKczAqGbK8OY2NDo0e92r2iqruPPcdLvWeIKVFYHh/ku+3lvt6jYeYucqOQeufHlOVzi2XSNlpfvH4FR6p0Uko0UCgugmk3LKRhLfPYAjBTcKY5tNnmS0Uy7Lhwji6/QJYEvrb2jHkclnycDXBwDz7PMUv1VbRiD00yL7QdQMe9ZVJrHGXp82sIsZ+mJHKL1uYz0VUgaKx/DM6wueFi8Ryi0Cw1TKsYyrzcSaz3NvZtGhb+CezdPtIxMllmIB7h/yyyVkTlwL7muppHxGmVhNGOHYMgXNUb5HR0ebLPI+0k9KPV6qF6QdbQIE8WBYaFL8P7JPoTpYlo5XT6a8VJG0eIb8Ij1y7DRccNYfGkUnLOEazGCh8FlWARQKz4cK5cK6XGokHGCwEGnpYpH96rcSo83S0y8CLl0mI829HpUHHVi8hx3ch1UO8NaKqBE0UIQNlQOTmTYAVWsdE0UfUbSmMyFqgr9BFRxwrM+5v4hmNo9fJgJVSBwE62mKRgfJ4nG++wU3wgVTjziYcGMFrM18/nHfQzyjKMQ9FJaA2N8uB8MsfABn8lmL1hBGlsvmH08CMDxeIbUFI9xQHA0b98AVXk2AJWL3CYEZxZUMcx6R+vA5QBbqHQ/b2mxsDXKR+gBf5GezZYo6D1QRjES/lqo0vDZHhVA3bTYa3hdkSU3MlLQRTf3CN8z0+Udp5PZTuDDVVnRhjK2QuXPuqP4XhtUHLdhBMNnGeNAUCcZJkfDEa5aSw81iYp2J8Mk54RAvBuqn26Wjz1ohAqPhUY5bxT2aKFIu0S5E5vCuOAoDrkOasLKQhoPJRhqHs0lX9wF1fuU7FE8VQcVlk2ACpfmYOIfa/EsPdwFxIGWWflRTGSYRzxXYWLkCCesMpoNFZ6bZyDQHqgYar0YVX6UxLpxlJWRHhHzAlRCv0sMpHSruqvn9WcsYacuD6XyBC3LJnhP4c7l/epdwjttFqsr10PIpdB7iBsDr6DJEn/O9cG086DyirdSeHdBhe4egerdAAXBBkO4ZID7Uks81tGo0FMNlo2iUs6w5PbA56dbDLMWjN7U9LCFRmsdPU+LxfXroMro36PyuZ8eUbLlmPR6/tYFKzOh8rUTVRllUz7lkd9OQBVxFJEGSzCUI9PHdmR69PtcDTUcOVBGowgLaNnCkCQ7CtWnsMUxovwBEj5G+WTYh6ByE/rMkSISTtglH7GO4bKHDaWWVWS6QYuA6/ORq5lKvK3m/XbTc+sQCdBTFm9jiYdFnkMjAWPgde6jIs8xNA7OhHfD7JViPan0svX5LM1QZfmFBq+7lYbGr+mVnhENwLeP8vrzLV36qVDVnLmWYqJD44B/k1x4YQ73bQCqid5kiBygofccVFuEho/F2Gg6XmAZ1NDna0TF5g/pJT3pwNMC0sBiqHCnqVfoCkPDdqCMMLKVX+WW8tavUWCdczl3ZLQtp18BeFUolreomJKg+iHchOd9FGqHLZbleUNVYDIJeL+l7HopVAz5Znowg7z+MSpBLajqYC6nXkoLzXT+jz7bJjQGfRxHLd7iAuJji6E0tZieaqlh+G4pPYhllnDfS1DTRF53xOOzY0g8I4azc1a5VEvpVoYyS2irJYpDG8ca9JBOWxXqWajE/NMuNJjj4TGOZ0ilMl0qvNpSAH9BWmwX4fQj/NGzAFcC+A9DtCcC/3m8CQHxPojINlIiYinDTfBAVqahKCFkyRMNkOHOueRoVowAwSZRKcRbLPdex9+eYfin1aBM5kBNkqiAuVz3PUt47EaoKhw3z0Wf2/QRcfJiNq+/FR8MLzbSIhs0FF1shorzO+E2qEnDORa8REboBNgLDD00GarGwlCJ8W9yjSmOM3j+1nHYF1yOXwh50GUz6avD5Qyr9WPQZ7UAatLCIqEErwHwlzTU4g3l6aYp+AmOQwjdQoPpw3jnRLEPuQZlGe/B1zpE1+SiiJbyJ2WY7zjFIscyfeIg01JIFRFhOLcJ6xHH8RAFUHnLGyxl74dc5A1E5WWfJfeYPwrGY8TiwCR4FCXlxuIZVVCAZnFBV1sUTh4ZtAUqdnmM1p0+BGuVhQkqKOjyiVh9SucAkZxoEM6bKPwbRdHCjSTYVAvDLaDQbqVQPi2mGJSIcFW+JTeyhhtcR4J5g6GffbToV7gQYia9Ft202EWLqJJhOj2H6ioXXIXpldzH99pPwZNO4XgTVO6jwDAOKEV4cWf4nDsNAu064n4m8RNmaE6fRhnyOLJ7rWCCJtjPVIJHknc3VH5kusFz/ij3vpJepVb6myzDUpv4PgMeeboK0nwvBWM6/3arJYSmBfESCtVOlwnefo3DPBoGKWJQ6hyGHsOWHpZKfLBSsJR0UOZxzs4KrnMR8bLHxes8Z8FZPunjuAjHuYU+z3vkQLJIQy2kvziu4XYq40RLznMxeaqae3yMeFxIeplCLyPV8ux1YsK6bj7uJB0uIe4XWYzKMN/3k8IwOEa86KnaUxzvvRQqhJxGGdJE+kwWPGVSfg0Oo/xGrjkZaqKLTRmt5p7sEOO/iojnNZb1rRLFYvscZ3athr3w5lPExXnKoh1+lNHHiYRCkbiOWBJzN3EhzwD4TzKyPsrWFtYoh6qqWUdC3wY1rbeVm1JgSKQ+QCu4lu8/ixuR6ZFAvEocq7uXyDgPNWi0gp9leORONpCAdIK7i6G6Novg0afdPsB1add8C8Noh6FGcxwiEYVcqmduo1DZjaGZU8stg2G7qaw7HY1uv4cqDsk2VADexRDWIe75Ih8HLeowyk1UaCUk2CoMdY1HCy9QsBW4CGB9lo1m+lYyYL4lhNVK5XCSNFNrsTiXEjf6+OYs4nqhB23k09iZz+fthMp9nI3Bii8kvfiBdj5rn6D1uykcckg/tiNOFnPPGnivX/K9T+KDsyJbLfnK64ib2Yb5fWcwNEuyz6WEXivhTVz7EV6zgHw7zaPseQPppZH89Dv+/w7ScCpxkWoJpV1DftKTY37IvdtIfCaTFnIs+5YPVbatj9R4mTKxDe5FOdk09sqEYdtHuVvOtZs8tncFTiugpvjPEMUPmR7FD0V0HOrID+ugWh3WWta3TOBQn9JwP3FXBnsB1KcYdWgSMvM9L2X0lSiPDNCCPh9qOvUt/MmAv4RtPkNHFVDzt2ooDAsMCJkH80TnQUP4MRUq4XcF/38DCfZ5EloG/B8OmClm4lWSIGaIe9vwlC0YsoQKSY/3eBLqFNwsl/fXOamV8FeRVu1ieTSImWtXwv20xgxRDeXE60UquSQDbcx1rHUhvcXaGJTRq1xrhYdBUwj7PMJB4mMPFXkthd5bFKBuJ2OmUZCv9rivk86Sychr+cx7aQC8jNGtPjwI1Zl/WExIvt3Di3NavAX80cdzHHQoIz0pwS1ikUihVmypQD1JugtRYZgmiM+HeU4jDIU+IQfNnua+zuQeTouBtxeTRtoZSVgVhWc7TRQYJFOmzbSEGZN9rNutovh1yp9iGuPXRzGNJlMYXZVQebpNVLxerQNzqbiqKavv8lHhqo2NPBos6eSN97xyRmkxxBpDwp3MjqFBNV48dxfUpGrE2MHe4zNRPIfMO9wRNyUkvGhPhCwQHudxWqS/G4EZT2ehhk3+3OWzcwD+gYKrP0qhVwdVrHEWow8dUCXtv6BAwDDo4QjU8Qs7BQ6eJc47EXvVX78PfigbxVaDAYaKHxTlvfFRnCwbTS9TPRVUNaIfDvq8mKXWwOhHS4zrbfdRWZpGCz53mD1Z+sDG5GEWiKXzJxEjd3LuNiqj03zPwhj3XNcEJHCdCVF8L534iYtx0kq6nwKG92OYe9RN92uQzN4aA9G+TyF0msj+mUdsHy7zln4CNWp/r8fYlFYx56wzxq73AQrmTq47FOV6qx3rqwLwPaiKoncsYSR4nCv1c+Ku1jBOZj+fs93nM3qhSp2/R2HS68Ny6xiGVwQxTPNxqHOLom36BS3516AOxNvtoOl6CvGdUeC5i6GRL5POjnngQB//Hs18xne5fwc8aP8CjbZv0fKuF5WZJ32OgYJhwsVxg7J4ikq8K8qevIeEMjoD1ZbxB5deOHgMTf4ZQ2CVHrTQS946aKlA9XNSQT1xcQqxT+luMexHN9QRObujNLbO0ov5njjGu50GV3+MRlW1GB3WFcV7HCJuYqG1dkeO0xim+ynDWLOpLbVVrJHbI8a+6xEq1SSwbjJHhjijp40PP8/PtVbNEZ5JI70CbXkd5Ga1MaQ0x5IbaeDCXoUqodbnMd1JCynTpR9jK9RBZCf4nGu4pl4hcJv4OxVDicccuts93IwdJLZdDNXN4mctojIogXhKF1ZrM0N0DS6nXOqKwdXE4RyLZaWbRKtIkHuoZN71EGTbiPdqPqfMMOb9KO/5AvG7iNfr9Z3nGvXAVz1ZfYfHGU5+4T3ev5Wh4FnEc6GHUXKASncXzBMwXiNOawQOwoYjnk/zfq9ATQAvorDVp6iGXYThb2MQiPo4+1dJuxV8VqoQAg2kvbd4Xb1LOPZJPreElmsH19EhhEeBo0IsjtdsMXhA79NbjRM5ArcoSgfpcRdDlG85lNthKpZqhjTnG/Iwg+StAzQatvEd8qByQUtcvqcngT/BfdBHKWQKg1nLh4uM4oT5oyvqdFi3kvfTsqqI9NJC3A6KApN0yoWIqNo7BdUmoN8pT9DMSQD/zf1ZybXM533iDWeX6dzyVkfot0GcfK2Pm9HVsz181yTyZ0j017XQu9rH63fyszLKa91yopvitafZSP6uJK4eY4iwiDhvFO/VK/CXxn/XEy97/CijX5JQriAT9JK49IO6oJJrEb58Aj/fzgVs4+IWc9H6bI46fp7GhRVSaV0kE24RFW4XhBu6ngpphiO308l7n+RmvyWmFDxBAXYKQ+e+XySSj1ERvchrH+TfppNgq/i7jmvNFCXj+p27BZOA92qBSnR38rs1XEcC48g6ZxThez7viMtLpj8FdW7PSq49n+8RcfTktPI5+3n9UZ+zqpppYR3jz0I+Q58x1c977+F+6uO92xniTBZTMM6THqaS2LpomFSNUFjiJD2Rd0hTi6iU0gT9XiR9aotrJ9+91uOQt185cKBLk+PE8cqNvOcbIg/XwM+boZLBU4UiauH1D8eAg14aSHtJ/0uZb9B8ogtDDlnu3Ql1hEkVeTgkDIdm/h4QvXz5QlCdpaCosQz7rOOeLCA/6PzyRSEjNN3sMdxnOw2ug8SfrvwMiWraC8TjDuKjXsinFgrAMsETbbzfVsoSzSOHucZO0myzaB0oFkpEC9xeGioHeV07/zaT1zVy/wdJN8nk60zeq4hCW58ZpEd69fEeffzsTeL6bRpDOu+eTrq+yGs7hPHxtmHfDwgPtFB4yF3crxQaHwl8B61U9gmjcRuvLxO0UsNrp/H7SfzbG2I/NJ3PIL5PCqOwi7RVTBzl8PM33WRf3ObNm4GJM1LjCkdStcbHVOwiWit9RFoTMCEb54rxwVp9bSW3jdAzZpBYwmISwniGecIy7yPzHB8BHOiD/bp5vws+aGyxOGqj0cUbShVK88dQCWe3XNKzUDm9XSLh3TmO96CYAjRJRB3qYxjemSWEZC/xWOVjRNFUEbU4OhJn6lxiSKdizhShs4O4TGAiKaMAApiIsEKUFzcC+Dt6diFDFeGDDNXdRAOs0q0nI4AAJhskBCgIIIBRg1lQTY0byWtdUOHgkGXc0deheqh0XvZNemqvBOgMIFBGAQQQAGI8pn4plYwfcDvpsx0qjh8oowAmNcQHKAgggFGDnBE6OC4UoDKAwDMKIIAAYoUaqEKTbpHkH8DQZAivIcG6mqolQGUAgTIKIIAAYoUXoXJE6Rg6a6sJquKs3TBwttzRM/UqfwIIIFBGAQQQQMzwAlR5bp7oeu+Be8d8xDEmpQ2qN+ZcgMYAAmUUQAABDAdqMbyxSAEEgKCAIYAAAggggAACZRRAAAEEEMDlAP8HFqrxTwWUI7wAAAAASUVORK5CYII=" width="419" height="50" alt="naked capitalism"></a></span>
+  <div class="sub-mast">
+    <h2 class="site-description">Fearless commentary on finance, economics, politics and power</h2>
+  </div>
+  <button class="menu-btn" id="mobBtn" aria-controls="mobileNav" aria-expanded="false"><svg viewBox="0 0 18 14" aria-hidden="true"><rect y="0" width="18" height="2" fill="currentColor"/><rect y="6" width="18" height="2" fill="currentColor"/><rect y="12" width="18" height="2" fill="currentColor"/></svg>Menu</button>
+  <nav class="mobile-menu" id="mobileNav" aria-label="Mobile" hidden>
+    <ul>
+      <li><a href="https://www.nakedcapitalism.com">Home</a></li>
+      <li><a href="https://www.nakedcapitalism.com/about">About</a></li>
+      <li><a href="https://www.nakedcapitalism.com/archives">Archives</a></li>
+      <li><a href="https://www.nakedcapitalism.com/bloggers">Bloggers</a></li>
+      <li><a href="https://www.nakedcapitalism.com/policies">Policies</a></li>
+      <li><a href="https://www.nakedcapitalism.com/category/documents">Documents</a></li>
+      <li><a href="https://www.nakedcapitalism.com/contact">Contact</a></li>
+    </ul>
+  </nav>
+  <nav class="main-nav" aria-label="Primary">
+    <ul>
+      <li><a href="https://www.nakedcapitalism.com">Home</a></li>
+      <li><a href="https://www.nakedcapitalism.com/about">About</a></li>
+      <li><a href="https://www.nakedcapitalism.com/archives">Archives</a></li>
+      <li><a href="https://www.nakedcapitalism.com/bloggers">Bloggers</a></li>
+      <li><a href="https://www.nakedcapitalism.com/policies">Policies</a></li>
+      <li><a href="https://www.nakedcapitalism.com/category/documents">Documents</a></li>
+      <li><a href="https://www.nakedcapitalism.com/contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="site-main wrap" id="main">
+  <div id="primary">
+    <div id="content" role="main">
+
+      <div class="front-recent-widget">
+        <h2>Recent Items</h2>
+        <ul class="frp-widget">
+          <li><a href="https://www.nakedcapitalism.com/2026/12/the-strange-history-of-future-sea-level-rise.html">The Strange History of Future Sea Level Rise</a> - 12/03/2026 - <a href="https://www.nakedcapitalism.com/author/yves-smith">Yves Smith</a></li>
+          <li><a href="https://www.nakedcapitalism.com/2026/12/the-2027-oil-glut-exists-on-paper-not-in-the-tanks.html">The 2027 Oil Glut Exists on Paper, Not in the Tanks</a> - 12/03/2026 - <a href="https://www.nakedcapitalism.com/author/yves-smith">Yves Smith</a></li>
+          <li><a href="https://www.nakedcapitalism.com/2026/12/mlb-lockout-private-equity-modern-caesars-slumping-circuses.html">Coffee Break: MLB Lockout, Private Equity, Modern Caesars, and Slumping Circuses</a> - 12/02/2026 - Nat Wilson Turner</li>
+          <li><a href="https://www.nakedcapitalism.com/2026/12/haig-hovaness-has-died.html">Haig Hovaness Has Died</a> - 12/02/2026 - <a href="https://www.nakedcapitalism.com/author/yves-smith">Yves Smith</a></li>
+          <li><a href="https://www.nakedcapitalism.com/2026/12/when-everything-is-artisanal-and-everyone-is-iconic-were-sapping-words-of-their-power.html">When Everything Is ‘Artisanal’ and Everyone Is ‘Iconic,’ We’re Sapping Words of Their Power</a> - 12/02/2026 - <a href="https://www.nakedcapitalism.com/author/yves-smith">Yves Smith</a></li>
+          <li><a href="https://www.nakedcapitalism.com/2026/12/links-12-2-2026.html">Links 12/2/2026</a> - 12/02/2026 - Conor Gallagher</li>
+          <li><a href="https://www.nakedcapitalism.com/2026/12/georgia-county-to-hold-landmark-vote-on-overturning-data-center-mega-project.html">Georgia County to Hold Landmark Vote on Overturning Data Center Mega-Project</a> - 12/02/2026 - <a href="https://www.nakedcapitalism.com/author/yves-smith">Yves Smith</a></li>
+        </ul>
+      </div>
+
+      <article class="post">
+        <header class="entry-header">
+          <h1 class="entry-title" id="articleTitle"><a href="https://www.nakedcapitalism.com/2026/12/mlb-lockout-private-equity-modern-caesars-slumping-circuses.html">Coffee Break: MLB Lockout, Private Equity, Modern Caesars, and Slumping Circuses</a></h1>
+          <div class="single-title-meta"><span>Posted on</span> <a href="https://www.nakedcapitalism.com/2026/12/mlb-lockout-private-equity-modern-caesars-slumping-circuses.html" rel="bookmark"><time datetime="2026-12-02">December 2, 2026</time></a> <span>by</span> <a href="https://www.nakedcapitalism.com/author/nat-wilson-turner" rel="author">Nat Wilson Turner</a></div>
+        </header>
+
+        <div class="entry-content">
+          <!-- Instaread inline player -->
+          <div class="ir-player" id="irInline" aria-label="Audio player">
+            <div class="ir-main">
+              <div class="ir-title">Listen to audio version of this article</div>
+              <div class="ir-row">
+                <button class="ir-play" id="irPlay" aria-label="Play audio" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg></button>
+                <div class="ir-wave" id="irWave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+              </div>
+              <div class="ir-foot">
+                <span class="ir-time" id="irTime">0:00 / 0:00</span>
+                <span class="ir-mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAoCAYAAADt5povAAAD60lEQVR42tWXW2hcRRjHfzNzdrPaZncbmwtWNg3eWlEIQYu5mZaij1q0eGlLEpIQirX0wSdvUKggghfMgyJaW/C5aKQP4rPRtdFIbPtSkyJJrE2bi9KSPXsuMz7k0uzu2XWz2Qb8YOAwc+b7z/ef//fNjDDGGDbQ5EaArI7IWj3w1deDnP32O4QQGAMi6+e1muukeerJvRx66cXgCC/9Psb3Q0lAYEmJlBK1rqaQWSRmRCiFpGbrVo4eOUykooL1bq8xhviWOAaDQAQAWpKr01c5cLATgVwiYBlUrPk7ZS/Q3XWAt15/LThC39fU1FTz7jtvEwmHMSWArP7W2qeutqYApQjSqTTJ5DAhS61bnZ7r0tTUSH0ikQdQCf6+8Q+ffn4KYwRLtJdstr1Ab/ch9uzuCAY0gBCSSCRS0JHWenGBcrUCc6kVaMKhUP7EF2ax5TPf17iuQ7QySrQyiuc4aN8PSG9zy1+Wj8wIBWiRD8wnHoty7OjLPNHWghCCoR+TfDTwMTNz8yiVu+eL/kR+wGUygvJJSsmJ42+yd8+t/Xhu39PUVlfzyrFX8bRBiNzZIiuXi6LU8zx2PHg/uzvac8baWpt55OGdeK4bAJYbgCyGUmMMscpKlAyu9bFoNLAqBVEqi6FUKcX45T+YmZ/PGbtx8yaXxsZRlhW4mJIoVUpxZXqa994fYCFlr/Sn0w4ffDjAxOSVQNGsS6UV4TCD35zl8vgY7a0tIAVDPyQZ/e0CoYoIGF0+la4kvDH8PDJKcnhkJfJwOBwIlo9Sq9jEl1LS0ryLTXfewbIPIcC204yMjOJ63mJHOSjVxhC2FCeOv8E9d2/LGLt2fYZnnn2etOsiswBLVulyufI8PzBHC80rSaWFTADCyEDIkhP/v+5kRoChjIlfGE4sRSI2htKCdN8OSsX/i1IEwoiyUpodQgZgbV0teo2X+0KUagw1dbX5AVtbmqmKx/B9vW5KtdZEN2+mo601P+D2RIK+ni4cx8b3c6tK4BUioM/XmrRt09V5kAfuu7fwadHX240QgpOnvmR2bg6QaKNRGHzPz1mI9j0cJ00qlUJIgcAQj8c40t/D4f7eIBEFv1gmpqb46dww16avA4apP//i/MWLRCIVGbfPtO3w0I6dJBLb8NHUVlez67FHaaivz6fa4p5Iv4z8ygudPShpLZ5CS7Nc1+P0yU9ob3m8qD23ihWH4ziElIVlhdBaYwwoJREGPNe5PU9ugyFl21TFYtxVtQXbttF6bWlUdIS+72NJyf79++jv60YpxWdfnObMmcGVM7G4YlDkHk5MTjIzO0tTY2NG/+j5C0QrN9GwvaG8gOWyfwGKXLfRWmS4qAAAAABJRU5ErkJggg==" alt="">Instaread</span>
+              </div>
+            </div>
+            <div class="ir-ad">
+              <span>Sponsored by</span>
+              <img src="data:image/jpeg;base64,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" width="420" height="128" alt="Netflix advertisement">
+            </div>
+          </div>
+
+          <div id="articleBody">
+<p>Major League Baseball (MLB) has initiated a lockout to force a renegotiation of its contract with the Major League Baseball Players Association. It makes one wonder if our modern-day Caesars are losing their touch for crowd-pleasing circuses.</p>
+<p><strong>Lock ‘Em Out!</strong></p>
+<p>I’ll start with the <a href="https://www.mlb.com/news/featured/commissioner-letter-to-fans-december-2026" target="_blank" rel="nofollow">letter to fans from MLB Commissioner Robert D. Manfred, Jr.</a>:</p>
+<blockquote>
+<p>Manfred’s letter to fans says the Collective Bargaining Agreement with the MLBPA was due to expire without a deal, despite what he calls significant offers from the 30 Clubs, so MLB would begin a lockout at 12:01 a.m. ET on December 2. He frames the move as pressure on both sides to settle during the offseason and avoid repeating 1994, when an August strike cancelled that year’s Postseason and World Series, and says the league hopes to keep the 2027 season intact.</p>
+<p>The letter argues that small- and medium-market Clubs remain at a serious disadvantage, citing this year’s $451 million spending gap between the top- and bottom-spending clubs, and names a more level playing field as MLB’s main goal.</p>
+</blockquote>
+<p>Turner points to a response from <a href="https://defector.com/" target="_blank" rel="nofollow">Defector’s David Roth</a>:</p>
+<blockquote>
+<p>Roth writes that anyone who has sat through a union negotiation, or simply worked for a boss, will recognize the letter’s tone. He calls it standard management messaging from Manfred, MLB’s lead negotiator since the 1994 strike, and argues its claim that owners are shielding fans from the players is too bold to take at face value.</p>
+<p>In Roth’s view, the dispute comes down to a few dozen owners who do not want to look foolish in front of their billionaire peers, or be seen as forced to share, whatever the league says about the sport’s future.</p>
+</blockquote>
+<p><a href="https://www.nytimes.com/athletic/7827158/2026/12/01/mlb-lockout-salary-cap-owners-franchise-value/" target="_blank" rel="nofollow">The NY Times’ Athletic</a> reported at length on the lockout and the reasons behind it:</p>
+<blockquote>
+<p>According to The Athletic, the owners acted on Tuesday night firmly convinced that baseball needs a salary cap, which endangers the 2027 season because players regard the uncapped market as untouchable. One unnamed owner told the outlet that no short-term cost would outweigh the gain in franchise value, adding that owners are “just embarrassed by their valuations.”</p>
+<p>The report notes that the record price for a baseball team is $4 billion, for the Los Angeles Angels in a sale not yet finalized, while Forbes puts the average NBA team above $6 billion and NFL teams at $9.5 billion, against an MLB average of $2.9 billion. The same owner described feeling looked down on by peers in other leagues, observing that a $3 billion baseball team can be worth no more than a hockey team.</p>
+</blockquote>
+<p>Turner adds context from <a href="https://www.nytimes.com/athletic/7310615/2026/05/27/mlb-franchise-value-lags-behind-nfl-nba-nhl/" target="_blank" rel="nofollow">an Athletic piece from this spring</a> on those franchise values:</p>
+<blockquote>
+<p>That piece put the average MLB team at $2.9 billion per Forbes, more than twice the $1.3 billion average of ten years earlier, but behind the NBA’s $5.4 billion and the NFL’s $7.1 billion. Only two of 30 baseball teams appear to have doubled in value since 2021, against 61 of 62 teams across the NBA and NFL.</p>
+</blockquote>
+<p>Ray Ratto of <a href="https://defector.com/mlb-owners-want-a-salary-cap-because-they-want-to-cash-out" target="_blank" rel="nofollow">Defector</a> offers his explanation for why baseball values trail the NFL, NBA and even the NHL:</p>
+<blockquote>
+<p>Ratto argues the other leagues’ faster growth owes less to salary caps than to far larger media deals, publicly funded arenas and must-see stars, pointing to the Golden State Warriors’ rise from $450 million to $10.8 billion in 15 years. Most MLB teams, he writes, could not copy that through a CBA change.</p>
+</blockquote>
+<p>Turner also highlights a more colorful passage in which Ratto makes a further argument:</p>
+<blockquote>
+<p>Ratto contends that resale values are the owners’ concern alone. In his view, the Dodgers’ jump in valuation to $8 billion from $6.8 billion in a year has already covered Shohei Ohtani’s $700 million contract, while the San Diego Padres’ $3.9 billion sale to José E. Feliciano and Kwanza Jones shows values still climbing in a hemmed-in market. In the end, he says, owners want a cap mainly because their peers in other sports have one and they expect it to make life easier.</p>
+</blockquote>
+<p>Gene Mueller’s Substack, drawing on CBS Sports’ Mike Axisa, raises a further factor: private equity.</p>
+<p><strong>What’s That Smell? Oh, It’s Private Equity</strong></p>
+<p>Mueller sets out the case in his post <a href="https://genemueller.substack.com/p/parity-schmarity" target="_blank" rel="nofollow">Parity Schmarity</a>:</p>
+<blockquote>
+<p>Citing Axisa, Mueller says two recent deals undercut owners’ claims of hardship. The Yankees reached a $2.6 billion financing agreement with Apollo Sports Capital to refinance debt and fund new ventures, which The Athletic says values the club at a record $10 billion. Owners were also expected to approve the Padres’ sale to José E. Feliciano and Kwanza Jones for a reported $3.9 billion, far above the previous record of $2.4 billion that Steve Cohen paid for the New York Mets in 2020.</p>
+</blockquote>
+<p><a href="https://blogs.fangraphs.com/the-lamps-are-going-out-all-over-baseball/" target="_blank" rel="nofollow">Michael Baumann of FanGraphs</a> looks more closely at private equity’s role in the lockout:</p>
+<blockquote>
+<p>Baumann writes that owners are set on the first salary cap in the league’s 150-year history and that, whatever the competitive-balance rationale, the aim is to hold down player pay and lift franchise values. He offers three reasons those values matter so much to owners: they are investors seeking returns; fixed labor costs would make teams more attractive to private equity buyers, whose debt-heavy buyouts he links to struggles at newspapers, Toys ‘R’ Us, restaurant chains and nursing homes; and the very wealthy borrow against assets such as teams to fund their spending without selling or paying capital gains tax, so a more valuable team supports bigger loans.</p>
+</blockquote>
+<p>Turner includes a table showing how far private equity has moved into the ownership of the national pastime:</p>
+<figure style="margin:1em 0;max-width:640px">
+<div style="overflow-x:auto">
+<table style="border-collapse:collapse;width:100%;max-width:640px;font-size:14px;line-height:1.4">
+<thead>
+<tr style="background:#f2f2f2;text-align:left">
+<th style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Team</th>
+<th style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Investor</th>
+<th style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Stake / terms</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background:#fff3cd">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Yankees</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Apollo Sports Capital (Apollo Global Management)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">$2.6bn, “a mix of credit and equity,” for growth and refinancing debt. 16%: 8% now plus 8% in preferred stock converting in four years; values club at more than $12bn (New York Post) (Aug. 2026). <span style="font-size:.85em"><a href="https://www.apollo.com/insights-news/pressreleases/2026/08/yankee-global-enterprises-welcomes-apollo-sports-capital-as-stra" rel="nofollow" style="color:#1a5fb4" target="_blank">Apollo</a>, <a href="https://sports.yahoo.com/articles/apollo-set-major-stake-yankees-180117436.html" rel="nofollow" style="color:#1a5fb4" target="_blank">NY Post</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Dodgers, Cubs, Giants, Astros, Padres, Red Sox (via Fenway Sports Group)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Arctos Sports Partners (KKR buying it for $1.4bn)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Minority stakes, sizes undisclosed (2021–22; KKR deal Feb. 2026). <span style="font-size:.85em"><a href="https://frontofficesports.com/article/arctos-sports-partners-grows-mlb-portfolio-to-six-teams/" rel="nofollow" style="color:#1a5fb4" target="_blank">FOS</a>, <a href="https://www.sec.gov/Archives/edgar/data/1404912/000114036126003765/ef20064765_ex99-1.htm" rel="nofollow" style="color:#1a5fb4" target="_blank">KKR (SEC)</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Giants</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Sixth Street</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">About 10%, for Oracle Park upgrades and Mission Rock development (March 2025). <span style="font-size:.85em"><a href="https://www.sfchronicle.com/sports/giants/article/giants-sell-ownership-stake-sixth-street-s-f-20228099.php" rel="nofollow" style="color:#1a5fb4" target="_blank">SF Chronicle</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Rangers</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Sportsology Capital Partners</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Minority stake, terms undisclosed (Feb. 2026). <span style="font-size:.85em"><a href="https://www.sportico.com/business/finance/2026/sportsology-buys-texas-rangers-stake-fund-1234884349/" rel="nofollow" style="color:#1a5fb4" target="_blank">Sportico</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Athletics</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Harbinger Sports Partners (Mark Cuban, general partner)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Minority stake, undisclosed; A’s sought up to $550m for $2bn Las Vegas ballpark (July 2026). <span style="font-size:.85em"><a href="https://www.espn.com/mlb/story/_/id/49435620/cuban-investment-group-purchases-minority-stake-athletics" rel="nofollow" style="color:#1a5fb4" target="_blank">ESPN</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Red Sox (via Fenway Sports Group)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">RedBird Capital Partners</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Minority stake. <span style="font-size:.85em"><a href="https://www.sportico.com/business/finance/2026/mlb-teams-low-valuations-private-equity-targets-1234887693/" rel="nofollow" style="color:#1a5fb4" target="_blank">Sportico</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Orioles</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Avenue Capital (hedge fund)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Investment, terms undisclosed. <span style="font-size:.85em"><a href="https://www.sportico.com/business/finance/2026/mlb-teams-low-valuations-private-equity-targets-1234887693/" rel="nofollow" style="color:#1a5fb4" target="_blank">Sportico</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Orioles</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">David Rubenstein (Carlyle Group co-founder), with Ares Management’s Michael Arougheti, Mitchell Goldstein and Michael Smith as co-investors</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Control stake at $1.725bn; PE executives investing personally (Jan. 2024). <span style="font-size:.85em"><a href="https://www.mlb.com/press-release/press-release-angelos-family-agrees-to-sell-control-stake-in-baltimore-orioles-to-baltimore-native-david-rubenstein" rel="nofollow" style="color:#1a5fb4" target="_blank">MLB.com</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Padres</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Ares Management</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Loan to the club (2021). <span style="font-size:.85em"><a href="https://www.sportico.com/business/finance/2026/mlb-teams-low-valuations-private-equity-targets-1234887693/" rel="nofollow" style="color:#1a5fb4" target="_blank">Sportico</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Padres</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">José E. Feliciano (Clearlake Capital co-founder) and Kwanza Jones</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Bought the club at a record $3.9bn, incl. about $300m in debt; investing personally, not through Clearlake (2026). <span style="font-size:.85em"><a href="https://www.mlbtraderumors.com/2026/04/seidler-family-nearing-deal-to-sell-padres-to-jose-e-feliciano.html" rel="nofollow" style="color:#1a5fb4" target="_blank">MLBTR</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Minor leagues (49 of 120 clubs)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Diamond Baseball Holdings (Silver Lake)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Bought Endeavor’s first 10 clubs for $280m in 2022; MLB caps any one owner at 50 (2022–26). <span style="font-size:.85em"><a href="https://www.sportico.com/business/sales/2022/silver-lake-buying-endeavors-minor-league-baseball-teams-1234685281/" rel="nofollow" style="color:#1a5fb4" target="_blank">Sportico</a>, <a href="https://brobible.com/sports/article/diamond-baseball-holdings-silver-lake-minor-league-baseball-teams/" rel="nofollow" style="color:#1a5fb4" target="_blank">BroBible</a></span></td>
+</tr>
+<tr style="">
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top;font-weight:600">Minor leagues (Akron, Jacksonville)</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Arctos-backed ownership group</td>
+<td style="padding:5px 6px;border:1px solid #ccc;vertical-align:top">Undisclosed (2025). <span style="font-size:.85em"><a href="https://www.sportico.com/leagues/baseball/2025/arctos-minor-league-baseball-akron-jacksonville-1234879263/" rel="nofollow" style="color:#1a5fb4" target="_blank">Sportico</a></span></td>
+</tr>
+</tbody>
+</table>
+</div><figcaption style="font-size:13px;color:#555;margin-top:6px">Private equity and fund money in MLB, as of Dec. 2nd, 2026. MLB has let funds buy stakes since 2019, up to 15% per team and no more than 30% of any team in total; owners quietly raised the per-fund limit to 20% in summer 2026, and about 10 clubs have direct PE investment and close to 20 some PE tie (<a href="https://frontofficesports.com/article/mlb-raises-private-equity-ownership-limit-to-up-to-20-percent/" rel="nofollow" style="color:#1a5fb4" target="_blank">Front Office Sports</a>). Arctos stakes per <a href="https://frontofficesports.com/article/arctos-sports-partners-grows-mlb-portfolio-to-six-teams/" rel="nofollow" style="color:#1a5fb4" target="_blank">FOS</a> (2022). Valuations of the Yankees deal differ: over $12bn (New York Post), $10bn (The Athletic).</figcaption></figure>
+<p>Players’ agent Scott Boras also pointed to private equity in remarks shared by SNY:</p>
+<blockquote>
+<p>Boras said private equity has become the benchmark for team owners, with investors talking about returns rather than championships or players. In his account, buyers now value franchises on predictable media rights income and look for 8-10x returns over a decade, a very different financial model from the one used ten years ago.</p>
+<p class="tw-src">— SNY (@SNYtv) <a href="https://twitter.com/SNYtv" target="_blank" rel="nofollow">December 1, 2026</a></p>
+</blockquote>
+<p>Turner then gives the full Boras quote, which repeats those points.</p>
+<p>He closes with a passage from <a href="https://defector.com/" target="_blank" rel="nofollow">David Roth</a> that he says sums up the modern Caesars:</p>
+<blockquote>
+<p>Roth writes that one of the few shared American experiences left is being lied to directly by someone richer and less sensible than you, often about something petty. The experience never stops being insulting, he argues, but it becomes familiar, and learning to spot such people is now an everyday survival skill.</p>
+</blockquote>
+<p>Turner agrees, and signs off by wishing readers well.</p>
+<p>Related Posts:</p>
+<ul>
+<li><a href="https://www.nakedcapitalism.com/2026/10/netflix-purges-larry-ellison-skydance-paramount-wbd-debt-spacex.html">Netflix Purges the C-Suite While Larry Ellison Goes Deep to Fund Skydance</a></li>
+<li><a href="https://www.nakedcapitalism.com/2026/10/larry-david-ellison-empire-skydance-paramount-bonds-oracle-ynon-kreiz-barry-weiss.html">Ellison Empire Settles on Skydance, Takes Big Bond Price Hit, Names Team</a></li>
+<li><a href="https://www.nakedcapitalism.com/2026/08/mark-walter-los-angeles-lakers-mubadala-iger-kushner.html">LA Lakers Owner Bought Out by Kushner &amp; Iger After Maybe Crossing Mubadala</a></li>
+<li><a href="https://www.nakedcapitalism.com/2026/04/ellison-infotainment-empire-peak-openai-paramount-wbd.html">Has the Ellison Infotainment Empire Peaked?</a></li>
+</ul>
+
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <aside id="secondary" role="complementary">
+    <div class="widget widget_search">
+      <h3 class="widget-title">Search</h3>
+      <div class="searchform" role="search"><input type="text" aria-label="Search for" value=""><button class="search-btn" type="button">Search</button></div>
+    </div>
+    <div class="widget">
+      <h3 class="widget-title">Recent Comments</h3>
+      <div class="decent-nc-comments"><ul>
+        <li><span class="comment-author">Schnormal</span><span class="comment-link"> on <a href="https://www.nakedcapitalism.com/2026/12/haig-hovaness-has-died.html#comment-4490850">Haig Hovaness Has Died</a></span><span class="comment-excerpt">What terrible news. Deepest sympathies to his family....</span></li>
+        <li><span class="comment-author">Edward Qubain</span><span class="comment-link"> on <a href="https://www.nakedcapitalism.com/2026/12/haig-hovaness-has-died.html#comment-4490849">Haig Hovaness Has Died</a></span><span class="comment-excerpt">My condolences. I am sorry to hear this....</span></li>
+        <li><span class="comment-author">Robert Gray</span><span class="comment-link"> on <a href="https://www.nakedcapitalism.com/2026/12/when-everything-is-artisanal-and-everyone-is-iconic-were-sapping-words-of-their-power.html#comment-4490848">When Everything Is ‘Artisanal’ and Everyone Is ‘Iconic,’ We’re Sapping Words of Their Power</a></span><span class="comment-excerpt">Ah yes, heroes: including Every. Single. Person. who...</span></li>
+        <li><span class="comment-author">Lone Plateau</span><span class="comment-link"> on <a href="https://www.nakedcapitalism.com/2026/12/haig-hovaness-has-died.html#comment-4490846">Haig Hovaness Has Died</a></span><span class="comment-excerpt">One of the great terrors. Having a loved...</span></li>
+      </ul></div>
+    </div>
+    <div class="widget widget_categories">
+      <h3 class="widget-title">Topics</h3>
+      <ul>
+        <li><a href="https://www.nakedcapitalism.com/category/africa">Africa</a> (248)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/agriculture">Agriculture</a> (21)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/ai">AI</a> (9)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/australia">Australia</a> (199)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/auto-industry">Auto industry</a> (259)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/banana-republic">Banana republic</a> (5,180)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/banking-industry">Banking industry</a> (5,455)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/brexit">Brexit</a> (358)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/calpers">CalPERS</a> (361)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/carbon-credits">Carbon credits</a> (53)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/ceo-compensation">CEO compensation</a> (289)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/china">China</a> (1,413)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/coffee-break">Coffee Break</a> (382)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/commodities">Commodities</a> (761)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/corporate-governance">Corporate governance</a> (608)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/credit-cards">Credit cards</a> (213)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/credit-markets">Credit markets</a> (4,186)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/curiousities">Curiousities</a> (463)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/currencies">Currencies</a> (1,277)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/derivatives">Derivatives</a> (751)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/documents">Documents</a> (10)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/doomsday-scenarios">Doomsday scenarios</a> (4,485)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/dubious-statistics">Dubious statistics</a> (1,646)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/econned">ECONNED</a> (107)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/economic-fundamentals">Economic fundamentals</a> (5,355)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/energy-markets">Energy markets</a> (1,832)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/environment">Environment</a> (1,974)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/europe">Europe</a> (2,026)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/federal-reserve">Federal Reserve</a> (1,627)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/food">Food</a> (4)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/free-markets-and-their-discontents">Free markets and their discontents</a> (4,172)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/garrulous-insolence">Garrulous insolence</a> (138)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/global-warming">Global warming</a> (1,614)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/globalization">Globalization</a> (2,517)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/guest-post">Guest Post</a> (18,268)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/health-care">Health care</a> (1,794)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/hedge-funds">Hedge funds</a> (538)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/income-disparity">Income disparity</a> (3,365)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/india">India</a> (254)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/infrastructure">Infrastructure</a> (381)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/investment-banks">Investment banks</a> (772)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/investment-management">Investment management</a> (951)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/investment-outlook">Investment outlook</a> (1,220)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/japan">Japan</a> (271)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/legal">Legal</a> (3,355)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/links">Links</a> (6,542)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/macroeconomic-policy">Macroeconomic policy</a> (1,582)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/market-inefficiencies">Market inefficiencies</a> (501)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/media-appearances">Media appearances</a> (82)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/media-watch">Media watch</a> (1,893)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/middle-east">Middle East</a> (1,106)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/moral-hazard">Moral hazard</a> (463)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/new-mccarthyism">New McCarthyism</a> (57)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/new-york-magazine-articles">New York Magazine articles</a> (4)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/new-zealand">New Zealand</a> (83)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/notices">Notices</a> (771)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/occ">OCC</a> (17)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/pandemic">Pandemic</a> (1,082)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/payment-system">Payment system</a> (273)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/permaculture">Permaculture</a> (148)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/politics">Politics</a> (11,273)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/private-equity">Private equity</a> (905)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/privatization">Privatization</a> (337)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/real-estate">Real estate</a> (1,840)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/regulations-and-regulators">Regulations and regulators</a> (5,502)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/ridiculously-obvious-scams">Ridiculously obvious scams</a> (1,914)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/risk-and-risk-management">Risk and risk management</a> (1,056)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/russia">Russia</a> (1,316)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/science-and-the-scientific-method">Science and the scientific method</a> (666)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/social-policy">Social policy</a> (2,936)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/social-values">Social values</a> (3,539)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/species-loss">Species loss</a> (146)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/student-loans">Student loans</a> (122)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/summer-rerun">Summer rerun</a> (55)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/sunday-morning-antidote-movie">Sunday morning Antidote movie</a> (69)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/surveillance-state">Surveillance state</a> (479)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/taxes">Taxes</a> (619)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/technology-and-innovation">Technology and innovation</a> (1,514)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/the-destruction-of-the-middle-class">The destruction of the middle class</a> (3,376)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/the-dismal-science">The dismal science</a> (2,228)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/tpp">TPP</a> (100)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/turkey">Turkey</a> (104)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/uber">Uber</a> (65)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/uk">UK</a> (598)</li>
+        <li><a href="https://www.nakedcapitalism.com/category/water-cooler">Water Cooler</a> (2,646)</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="foot-brand" href="https://www.nakedcapitalism.com/" aria-label="naked capitalism"><img src="data:image/png;base64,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" width="419" height="50" alt="naked capitalism"></a>
+    <p class="foot-copy">© 2026 Instaread Demo Factory — Original layout built for demonstration purposes only.</p>
+  </div>
+</footer>
+
+<!-- Floating player -->
+<div class="fp" id="fp" aria-label="Floating audio player" aria-hidden="true">
+  <button class="fp-play" id="fpPlay" aria-label="Play audio" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg></button>
+  <div class="fp-mid">
+    <div class="fp-top">
+      <span class="fp-label">Now playing</span>
+      <div class="fp-mq" id="fpMq"><span id="fpMqText">Coffee Break: MLB Lockout, Private Equity, Modern Caesars, and Slumping Circuses</span></div>
+    </div>
+    <div class="fp-bot">
+      <div class="fp-track" id="fpTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fp-fill" id="fpFill"></div><div class="fp-knob" id="fpKnob"></div></div>
+      <span class="fp-time" id="fpTime">0:00 / 0:00</span>
+    </div>
+  </div>
+  <button class="fp-skip" id="fpBack" aria-label="Back 15 seconds">−15</button>
+  <button class="fp-skip" id="fpFwd" aria-label="Forward 15 seconds">+15</button>
+  <button class="fp-close" id="fpClose" aria-label="Close player"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</div>
+
+<div class="demo-badge" id="demoBadge">VISUAL DEMO ONLY - NO AUDIO</div>
+
+<script>
+(function(){
+  var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg>', PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>';
+  var root=document.documentElement;
+  var stack=document.getElementById('topStack');
+
+  /* ---- sticky stack height ---- */
+  function setStack(){ root.style.setProperty('--stack-h', stack.offsetHeight+'px'); }
+  setStack();
+  if (window.ResizeObserver) new ResizeObserver(setStack).observe(stack); else window.addEventListener('resize',setStack);
+
+  /* ---- mobile menu ---- */
+  var mb=document.getElementById('mobBtn'), mn=document.getElementById('mobileNav');
+  mb.addEventListener('click',function(e){ e.stopPropagation(); var open=mb.getAttribute('aria-expanded')!=='true'; mb.setAttribute('aria-expanded',open?'true':'false'); mn.hidden=!open; });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.mobile-menu,#mobBtn')){ mb.setAttribute('aria-expanded','false'); mn.hidden=true; } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ mb.setAttribute('aria-expanded','false'); mn.hidden=true; } });
+
+  /* ---- simulated audio state ---- */
+  var words=3195;
+  var state={dur:Math.max(60,Math.round(words/155*60)), t:0, playing:false, last:0};
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+
+  /* ---- waveform ---- */
+  var wave=document.getElementById('irWave'), bars=[], heights=[];
+  var seed=20261202; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+  for(var i=0;i<400;i++){
+    var env=0.55+0.45*Math.sin(i*0.21)*Math.sin(i*0.047+1.3);
+    var h=0.18+0.82*Math.min(1,Math.max(0, env*(0.45+0.75*rnd())));
+    heights.push(h);
+  }
+  function buildWave(){
+    var w=wave.clientWidth; if(!w) return;
+    var n=Math.floor((w+3)/5);
+    if(n===bars.length) return;
+    wave.textContent=''; bars=[];
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<n;i++){
+      var b=document.createElement('span'); b.className='ir-bar';
+      b.style.left=(i*5)+'px'; b.style.height=Math.round(heights[i%heights.length]*40)+'px';
+      frag.appendChild(b); bars.push(b);
+    }
+    wave.appendChild(frag); render();
+  }
+  if (window.ResizeObserver) new ResizeObserver(buildWave).observe(wave); else window.addEventListener('resize',buildWave);
+
+  var playBtns=[].slice.call(document.querySelectorAll('[data-play]'));
+  var irTime=document.getElementById('irTime'), fpTime=document.getElementById('fpTime');
+  var fpFill=document.getElementById('fpFill'), fpKnob=document.getElementById('fpKnob'), fpTrack=document.getElementById('fpTrack');
+  var lastPlaying=null;
+  function render(){
+    var p=state.t/state.dur, n=bars.length, on=Math.round(p*n);
+    for(var i=0;i<n;i++){
+      bars[i].classList.toggle('on', i<on);
+      bars[i].classList.toggle('live', state.playing && i>=on-3 && i<on);
+    }
+    var txt=fmt(state.t)+' / '+fmt(state.dur);
+    irTime.textContent=txt; fpTime.textContent=txt;
+    fpFill.style.width=(p*100)+'%'; fpKnob.style.left=(p*100)+'%';
+    var pct=Math.round(p*100); wave.setAttribute('aria-valuenow',pct); fpTrack.setAttribute('aria-valuenow',pct);
+    if(lastPlaying!==state.playing){
+      lastPlaying=state.playing;
+      playBtns.forEach(function(b){ b.innerHTML=state.playing?PAUSE:PLAY; b.setAttribute('aria-label',state.playing?'Pause audio':'Play audio'); });
+    }
+  }
+  function tick(now){
+    if(!state.playing) return;
+    state.t+= (now-state.last)/1000; state.last=now;
+    if(state.t>=state.dur){ state.t=0; state.playing=false; }
+    render();
+    if(state.playing) requestAnimationFrame(tick);
+  }
+  function setPlaying(on){
+    state.playing=on;
+    if(on){ closed=false; state.last=performance.now(); requestAnimationFrame(tick); }
+    render(); updateFloat();
+  }
+  playBtns.forEach(function(b){ b.addEventListener('click',function(){ setPlaying(!state.playing); }); });
+  function seek(t){ state.t=Math.min(state.dur-0.01,Math.max(0,t)); state.last=performance.now(); render(); }
+  document.getElementById('fpBack').addEventListener('click',function(){ seek(state.t-15); });
+  document.getElementById('fpFwd').addEventListener('click',function(){ seek(state.t+15); });
+
+  function scrub(el){
+    var drag=false;
+    function at(e){ var r=el.getBoundingClientRect(); seek((e.clientX-r.left)/r.width*state.dur); }
+    el.addEventListener('pointerdown',function(e){ drag=true; try{el.setPointerCapture(e.pointerId);}catch(_){} at(e); });
+    el.addEventListener('pointermove',function(e){ if(drag) at(e); });
+    el.addEventListener('pointerup',function(){ drag=false; });
+    el.addEventListener('pointercancel',function(){ drag=false; });
+    el.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){ seek(state.t+5); e.preventDefault(); }
+      else if(e.key==='ArrowLeft'){ seek(state.t-5); e.preventDefault(); }
+      else if(e.key===' '||e.key==='Enter'){ setPlaying(!state.playing); e.preventDefault(); }
+    });
+  }
+  scrub(wave); scrub(fpTrack);
+
+  /* ---- floating player ---- */
+  var fp=document.getElementById('fp'), inline=document.getElementById('irInline'), badge=document.getElementById('demoBadge');
+  var closed=false;
+  document.getElementById('fpClose').addEventListener('click',function(){ closed=true; setPlaying(false); });
+  function placeFloat(){
+    var vw=document.documentElement.clientWidth;
+    var w=fp.offsetWidth, left=(vw-w)/2, right=left+w;
+    var br=badge.getBoundingClientRect();
+    var gapBottom=window.innerHeight-br.bottom;
+    var bottom = right > br.left-8 ? (window.innerHeight-br.top)+10 : gapBottom;
+    root.style.setProperty('--fp-bottom', Math.round(bottom)+'px');
+  }
+  function updateFloat(){
+    var r=inline.getBoundingClientRect();
+    var show=!closed && r.bottom < stack.offsetHeight;
+    fp.classList.toggle('show',show);
+    fp.setAttribute('aria-hidden',show?'false':'true');
+    fp.inert=!show;
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; updateFloat(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ placeFloat(); updateFloat(); setMarquee(); });
+
+  /* ---- marquee headline ---- */
+  var mq=document.getElementById('fpMq'), mqt=document.getElementById('fpMqText');
+  function setMarquee(){
+    var over=mqt.scrollWidth-mq.clientWidth;
+    if(over>4){ mq.classList.add('scroll'); mq.style.setProperty('--mq-shift',(-over-8)+'px'); mq.style.setProperty('--mq-d',Math.max(5,over/18)+'s'); }
+    else mq.classList.remove('scroll');
+  }
+
+  placeFloat(); updateFloat(); render(); buildWave(); setMarquee();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setStack(); buildWave(); setMarquee(); placeFloat(); });
+})();
+</script>
