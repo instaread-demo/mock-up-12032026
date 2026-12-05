@@ -1,0 +1,609 @@
+<meta charset="utf-8">
+<title>MOBAFire Audio Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: MOBAFire news article clone (dark navy). Site CSS: fixed 58px #1c2a45 header, #wrapper on #091120 row,
+   left column = 100% - 318px, 300px right rail, .mf-article panel #152034. Wrapper narrowed to 1084px so the text column is 720px. */
+:root{
+  color-scheme: dark;
+  --brand:#EEAA18;          /* MOBAFire gold: CLASSIC nav item / author name / flame */
+  --brand-ink:#101725;      /* dark icon on gold (white fails contrast) */
+  --ink:#FFFFFF;
+  --body:#C2C2C2;           /* article running text */
+  --muted:#ADBCD7;          /* byline / meta */
+  --head:#1C2A45;           /* header bar */
+  --head-line:#2A3C58;
+  --page:#070707;           /* outer page (black pattern) */
+  --row:#091120;            /* .wrap-row-d */
+  --panel:#152034;          /* .mf-article / .sidebar-module */
+  --panel-2:#283449;        /* hero meta bar / rail title strip */
+  --card-h:#101A2D;         /* trait card header */
+  --card-b:#1D2A42;         /* trait card body */
+  --wave-off:#56637C;
+  --fp-bg:#101725;
+  --fp-line:#3A4A66;
+  --fp-text:#FFFFFF;
+  --fp-muted:#ADBCD7;
+  --fp-label:#EEAA18;
+  --warn-bg:#000000;
+  --warn-fg:#FFD400;
+  --font:"Open Sans","Open Sans Mobafire",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --doc:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  --stack-h:96px;
+  --fp-bottom:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font);font-size:12px;line-height:1.4;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:100;background:var(--warn-bg)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,h5,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ---------- Disclaimer + header (sticky stack) ---------- */
+.top-stack{position:sticky;top:env(safe-area-inset-top,0px);z-index:60}
+.disclaimer{background:var(--warn-bg);color:var(--warn-fg);font-size:13px;line-height:1.4;font-weight:700;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));letter-spacing:.01em}
+.mf-head{position:relative;display:flex;justify-content:center;height:58px;background:var(--head);border-bottom:1px solid var(--head-line)}
+.mf-head__network{position:absolute;top:0;left:0;width:88px;height:58px;display:flex;align-items:center;justify-content:center;gap:3px;transition:background .3s}
+.mf-head__network img{width:20px;height:auto}
+.mf-head__network b{font-size:16px;font-weight:400;color:#8c8c8c;margin-left:3px}
+.mf-head__network i{width:0;height:0;border-style:solid;border-width:8px 5px 0 5px;border-color:#525252 transparent transparent transparent;margin-left:2px}
+.mf-head__network:hover{background:var(--head-line)}
+.mf-head__main{width:1084px;display:flex;align-items:center}
+.mf-head__mobileTrigger{display:none;width:58px;height:58px;align-items:center;justify-content:center;margin-right:4px;color:#fff}
+.mf-head__mobileTrigger svg{width:24px;height:20px}
+.mf-head__logo{position:relative;height:58px;display:flex;align-items:center;padding-bottom:5px;width:230px;flex:0 0 auto;margin-right:15px}
+.mf-head__logo img{width:165px;height:42px}
+.mf-head__logo span{position:absolute;top:34px;left:43px;font:400 9px/1 Calibri,"Open Sans",sans-serif;color:rgba(176,190,214,.9);text-transform:uppercase;white-space:nowrap}
+.mf-head__nav{display:flex}
+.mf-head__nav a{font:400 14px/1 var(--font);text-transform:uppercase;color:#fff;padding:0 12px;height:58px;display:flex;align-items:center;transition:background .35s}
+.mf-head__nav a:hover{background:var(--head-line)}
+.mf-head__nav a.classic{color:var(--brand)}
+.mf-head__fullTrigger{font:400 14px/1 var(--font);text-transform:uppercase;color:#b0bed6;margin-left:8px;padding:0 8px;height:58px;display:flex;align-items:center;gap:10px;transition:background .35s}
+.mf-head__fullTrigger svg{width:14px;height:12px}
+.mf-head__fullTrigger:hover,.mf-head__search:hover{background:var(--head-line)}
+.mf-head__search{margin-left:8px;height:58px;width:52px;display:flex;align-items:center;justify-content:center;color:#b0bed6;transition:background .35s}
+.mf-head__search svg{width:20px;height:20px}
+.mf-head__login{position:absolute;top:0;right:0;height:58px;display:flex;align-items:center}
+.mf-head__login span{display:block;padding:0 12px 0 16px;font-size:16px;line-height:58px;text-transform:uppercase;font-weight:300;color:#fff;transition:background .3s;white-space:nowrap}
+.mf-head__login span b{text-transform:none;color:#b0bed6;font-weight:400}
+.mf-head__login span:hover{background:#3a547b}
+.mf-head__login i{display:none;width:58px;height:58px;align-items:center;justify-content:center;color:#b0bed6}
+.mf-head__login i svg{width:26px;height:26px}
+@media (max-width:1340px){.mf-head__network{display:none}}
+@media (max-width:1166px){
+  .mf-head__main{width:100%}
+  .mf-head__nav,.mf-head__fullTrigger,.mf-head__login span{display:none}
+  .mf-head__mobileTrigger{display:flex}
+  .mf-head__search{margin-left:auto;margin-right:58px}
+  .mf-head__login i{display:flex}
+}
+@media (max-width:600px){
+  .mf-head__mobileTrigger{width:45px}
+  .mf-head__logo{width:auto;margin-right:0}
+  .mf-head__logo img{width:140px;height:auto}
+  .mf-head__logo span{font-size:8px;top:31px;left:37px}
+}
+
+/* Full menu (desktop "Full Menu" + mobile burger) */
+.mf-menu{position:fixed;left:0;right:0;bottom:0;top:calc(var(--stack-h) + env(safe-area-inset-top,0px));z-index:55;background:#101725;overflow-y:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 120px max(16px,env(safe-area-inset-left,0px))}
+.mf-menu__inner{max-width:1084px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+.mf-menu h4{font:600 14px/1.2 var(--font);text-transform:uppercase;color:#fff;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--head-line)}
+.mf-menu li a{display:block;font-size:14px;line-height:16px;color:#b0bed6;padding:6px 0}
+.mf-menu li a:hover{color:#fff}
+.mf-menu li a.hl{color:var(--brand)}
+
+/* ---------- Page body ---------- */
+#wrapper{width:1084px;max-width:100%;margin:0 auto}
+.wrap-row-d{background:var(--row);padding:13px}
+@media (max-width:600px){.wrap-row-d{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.mf-responsive__wrap{display:flex;flex-wrap:wrap;align-items:flex-start}
+.mf-responsive__leftCol{flex:0 0 calc(100% - 318px);max-width:calc(100% - 318px);min-width:0}
+.mf-responsive__rightCol{flex:0 0 300px;max-width:300px;margin-left:18px}
+@media (max-width:880px){
+  .mf-responsive__leftCol{flex:0 0 100%;max-width:100%}
+  .mf-responsive__rightCol{flex:0 0 100%;max-width:100%;margin:10px 0 0}
+}
+.mf-breadcrumbs{text-transform:uppercase;margin-bottom:10px;opacity:.6;font-size:14px;line-height:1.4;color:#fff}
+.mf-breadcrumbs__sep{color:#aaa}
+.mf-breadcrumbs__current{color:var(--muted)}
+
+.mf-article{background:var(--panel);padding:10px}
+.mf-article__hero{margin-bottom:10px;border-radius:6px;overflow:hidden}
+.mf-article__hero__meta{background:var(--panel-2);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px}
+.mf-article__hero__meta h1{font-size:16px;line-height:1.35;font-weight:400;color:#fff}
+.mf-article__byline{color:var(--muted);font-size:12px;line-height:1.5}
+.mf-article__byline a{color:#f00}
+.mf-article__share{display:flex;align-items:center;flex:0 0 auto}
+.mf-article__share span{text-transform:uppercase;letter-spacing:1px;font-size:11px;color:var(--muted)}
+.mf-article__share a{margin-left:10px;position:relative;display:flex;color:var(--muted);transition:color .35s}
+.mf-article__share a:hover{color:#fff}
+.mf-article__share svg{width:22px;height:25px}
+.mf-article__share a.copy svg{width:18px;height:18px}
+.copy.copied::after{content:"Copied!";position:absolute;bottom:150%;right:-8px;background:#2f4466;color:#fff;font-size:12px;padding:6px 12px;white-space:nowrap}
+@media (max-width:600px){.mf-article__hero__meta{flex-direction:column;align-items:flex-start}}
+
+.mf-article__content{color:var(--body);font-size:14px}
+.mf-article__intro p{font-size:18px;line-height:1.3;font-weight:700;color:#fff}
+.mf-article__rule{height:6px;margin-top:14px;background:linear-gradient(90deg,#4F938F 0%,#3F6877 50%,#304361 100%)}
+
+/* ---------- Instaread inline player (dark card) ---------- */
+.ir-player{width:100%;margin:36px 0 28px;text-align:left;background:#1C2A45;border:1px solid #2F4466;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:16px;font-family:var(--font)}
+.ir-main{flex:1 1 auto;min-width:0}
+.ir-title{font-size:14px;line-height:18px;font-weight:700;color:#fff;margin-bottom:6px}
+.ir-row{display:flex;align-items:center;gap:12px}
+.ir-play{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,filter .15s}
+.ir-play:hover{filter:brightness(1.08)}
+.ir-play:active{transform:scale(.95)}
+.ir-play svg{width:16px;height:16px}
+.ir-wave{position:relative;flex:1 1 auto;min-width:0;height:40px;cursor:pointer;touch-action:none}
+.ir-bar{position:absolute;top:50%;width:2px;border-radius:2px;background:var(--wave-off);translate:0 -50%;transition:background-color .12s}
+.ir-bar.on{background:var(--brand)}
+.ir-bar.live{animation:irPulse .6s ease-in-out infinite alternate}
+@keyframes irPulse{from{scale:1 1}to{scale:1 .55}}
+.ir-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;padding-left:56px}
+.ir-time{font-size:11px;line-height:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ir-mark{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:12px;color:var(--muted);font-weight:500}
+.ir-mark img{width:auto;height:11px}
+.ir-ad{flex:0 0 auto;width:clamp(96px,30%,210px);display:flex;flex-direction:column;gap:4px}
+.ir-ad span{font-size:11px;line-height:14px;color:var(--muted)}
+.ir-ad img{width:100%;height:auto;border-radius:4px}
+@media (max-width:479px){
+  .ir-player{padding:12px;gap:12px;margin-top:28px}
+  .ir-row{gap:8px}
+  .ir-foot{padding-left:52px}
+}
+
+/* ---------- Article body ---------- */
+#articleBody h2{margin:24px 0 8px;line-height:1.8;font:700 22px/1.8 var(--doc);text-transform:uppercase;color:#fff}
+#articleBody h2:first-child{margin-top:0}
+#articleBody h2 span{background:var(--hl,#314360);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#articleBody > p{font:400 16px/1.5 var(--doc);color:var(--body);text-align:justify;margin-bottom:20px}
+#articleBody > p a{color:#ead1dc;text-decoration:underline}
+.traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 17px;max-width:683px;margin:8px auto 40px}
+.trait{display:flex;flex-direction:column}
+.trait h3{background:var(--card-h);font:700 16px/1.2 var(--doc);color:#fff;text-align:center;padding:10px 7px}
+.trait p{flex:1 1 auto;background:var(--card-b);font:400 15px/1.35 var(--doc);color:var(--body);padding:8px 7px 10px}
+@media (max-width:560px){.traits{grid-template-columns:minmax(0,1fr);gap:12px}#articleBody > p{text-align:left}}
+
+.mf-article__author{margin-top:24px}
+.mf-article__author__label{color:#788aab;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.mf-article__author__card{background:#1c2a45;border:1px solid #2f4466;border-radius:8px;padding:14px}
+.mf-article__author__card b{display:block;font:400 13px/1.3 var(--font);color:var(--brand);margin-bottom:6px}
+.mf-article__author__card p{color:silver;font:400 13px/1.6 var(--font);margin-bottom:10px}
+.mf-article__author__card nav{display:flex;flex-wrap:wrap;gap:14px}
+.mf-article__author__card nav a{color:#5b9bd5;font:400 12px/1.2 var(--font)}
+.mf-article__author__card nav a:hover{text-decoration:underline}
+
+/* ---------- Right rail ---------- */
+.sidebar-module{background:var(--panel);margin-bottom:10px}
+.sidebar-module h3{color:#fff;text-align:center;font:300 14px/14px var(--font);text-transform:uppercase;letter-spacing:1px;position:relative;padding:11px 0 10px;margin-bottom:7px}
+.sidebar-module h3::after{content:"";position:absolute;width:100px;height:1px;background:#2c3d5d;top:100%;left:50%;transform:translateX(-50%)}
+.sidebar-module__articles{display:flex;flex-direction:column;gap:10px;padding:10px}
+.sidebar-module__articles a{display:block;background:var(--panel-2);border-radius:5px;border-left:3px solid var(--brand);text-align:left;padding:10px 12px;color:#fff;font-size:13px;line-height:1.4;transition:background .3s}
+.sidebar-module__articles a:hover{background:#2f4466}
+.sidebar-module__articles a small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+
+/* ---------- Floating player ---------- */
+.fp{position:fixed;left:50%;bottom:var(--fp-bottom);z-index:80;width:min(620px,calc(100% - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));translate:-50% calc(100% + var(--fp-bottom) + 24px);transition:translate .35s cubic-bezier(.2,.8,.2,1),bottom .2s;background:var(--fp-bg);color:var(--fp-text);border:1px solid #2F4466;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);padding:10px 14px;display:flex;align-items:center;gap:12px;font-family:var(--font)}
+.fp.show{translate:-50% 0}
+@media (prefers-reduced-motion:reduce){.fp{transition:none}}
+.fp-play{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:inline-flex;align-items:center;justify-content:center}
+.fp-play svg{width:15px;height:15px}
+.fp-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.fp-top{display:flex;align-items:baseline;gap:10px;min-width:0}
+.fp-label{flex:0 0 auto;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fp-label)}
+.fp-mq{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:14px;line-height:18px;font-weight:700}
+.fp-mq span{display:inline-block;will-change:transform}
+.fp-mq.scroll span{animation:fpMq var(--mq-d,10s) linear infinite alternate}
+@keyframes fpMq{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--mq-shift,0px))}}
+@media (prefers-reduced-motion:reduce){.fp-mq.scroll span{animation:none}.fp-mq{text-overflow:ellipsis}}
+.fp-bot{display:flex;align-items:center;gap:10px}
+.fp-track{position:relative;flex:1 1 auto;height:16px;cursor:pointer;touch-action:none}
+.fp-track::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:2px;background:var(--fp-line)}
+.fp-fill{position:absolute;left:0;top:6px;height:4px;border-radius:2px;background:var(--brand);width:0}
+.fp-knob{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--brand);left:0}
+.fp-time{flex:0 0 auto;font-size:12px;line-height:16px;color:var(--fp-muted);font-variant-numeric:tabular-nums}
+.fp-skip{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1.5px solid #56637C;color:var(--fp-text);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.fp-skip:hover{border-color:var(--fp-text)}
+.fp-close{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--fp-muted)}
+.fp-close:hover{color:var(--fp-text)}
+.fp-close svg{width:16px;height:16px}
+@media (max-width:479px){
+  .fp{padding:8px 10px;gap:8px}
+  .fp-play{flex-basis:36px;width:36px;height:36px}
+  .fp-skip{flex-basis:32px;width:32px;height:32px;font-size:11px}
+  .fp-label{display:none}
+  .fp-time{font-size:11px}
+}
+
+/* ---------- Demo badge ---------- */
+.demo-badge{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-fg);border-radius:6px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;padding:7px 10px;pointer-events:none}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--brand);color:var(--brand-ink)}
+.site-footer .inner{width:1084px;max-width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:40px max(16px,env(safe-area-inset-right,0px)) 112px max(16px,env(safe-area-inset-left,0px))}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand img{width:165px;height:42px;filter:brightness(0);opacity:.9}
+.foot-brand span{font:600 15px/1.2 var(--font);color:var(--brand-ink)}
+.foot-copy{font-size:14px;line-height:20px;color:var(--brand-ink)}
+</style>
+
+<div class="top-stack" id="topStack">
+  <div class="disclaimer" role="note">⚠ DISCLAIMER: This webpage is a clone for DEMO purposes only. There is no audio — only the audio player interface is shown.</div>
+  <header class="mf-head" id="masthead">
+    <a class="mf-head__network" href="https://www.mobafire.com/" aria-label="MOBAFire network"><img src="data:image/png;base64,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" width="40" height="44" alt=""><b>MFN</b><i></i></a>
+    <div class="mf-head__main">
+      <button class="mf-head__mobileTrigger" id="mobBtn" aria-label="Open menu" aria-controls="fullMenu" aria-expanded="false"><svg viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><rect y="0" width="24" height="3" rx="1.5"/><rect y="8.5" width="24" height="3" rx="1.5"/><rect y="17" width="24" height="3" rx="1.5"/></svg></button>
+      <a href="https://www.mobafire.com/" class="mf-head__logo" aria-label="MOBAFire home"><img src="data:image/png;base64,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" width="165" height="42" alt="Mobafire League of Legends Build Guides"><span>League of Legends Champion Guides</span></a>
+      <nav class="mf-head__nav" aria-label="Primary">
+        <a href="https://www.mobafire.com/edit/guide">Create</a>
+        <a href="https://www.mobafire.com/league-of-legends/build">Guides</a>
+        <a href="https://www.mobafire.com/league-of-legends/champion">Champions</a>
+        <a href="https://www.mobafire.com/classic" class="classic">Classic</a>
+        <a href="https://www.mobafire.com/league-of-legends/tier-lists">Tier Lists</a>
+        <a href="https://www.mobafire.com/league-of-legends/community">Community</a>
+        <a href="https://www.mobafire.com/league-of-legends/news">News</a>
+      </nav>
+      <button class="mf-head__fullTrigger" id="fullBtn" aria-controls="fullMenu" aria-expanded="false">Full Menu <svg viewBox="0 0 14 12" fill="currentColor" aria-hidden="true"><rect width="14" height="2"/><rect y="5" width="14" height="2"/><rect y="10" width="14" height="2"/></svg></button>
+      <a class="mf-head__search" href="https://www.mobafire.com/league-of-legends/champion" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.5"/><path d="M13.5 13.5l5 5" stroke-linecap="round"/></svg></a>
+    </div>
+    <a class="mf-head__login" href="https://www.mobafire.com/" aria-label="Join or log in"><span>Join <b>or</b> Log In</span><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-4.4 4-7.5 9-7.5s9 3.1 9 7.5z"/></svg></i></a>
+  </header>
+</div>
+
+<nav class="mf-menu" id="fullMenu" aria-label="Full menu" hidden>
+  <div class="mf-menu__inner">
+    <div><h4>Create Guides</h4><ul>
+      <li><a href="https://www.mobafire.com/edit/guide">Create a New Guide</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/build/making-a-guide-101506">Guide to Making a Guide</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/rune-page-planner">Rune Planner</a></li>
+      <li><a href="https://www.mobafire.com/ward-map">Make a Ward Map</a></li></ul></div>
+    <div><h4>Guides &amp; Builds</h4><ul>
+      <li><a href="https://www.mobafire.com/league-of-legends/build">All Guides &amp; Builds</a></li>
+      <li><a href="https://www.mobafire.com/classic">League Classic Guides</a></li>
+      <li><a href="https://www.mobafire.com/teamfight-tactics/guide">Teamfight Tactics Guide</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/toplist/featured-lol-guides">Featured Guides</a></li>
+      <li><a href="https://www.mobafire.com/edit/guide" class="hl">+ Create a Guide</a></li></ul></div>
+    <div><h4>Champs &amp; Database</h4><ul>
+      <li><a href="https://www.mobafire.com/league-of-legends/champion">Champions</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/skins">Champion Skins</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/items">Items</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/reforged-runes">Runes</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/wiki">Wiki Home</a></li></ul></div>
+    <div><h4>Tier Lists</h4><ul>
+      <li><a href="https://www.mobafire.com/teamfight-tactics/augments">TFT Augments Tier List</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/tier-lists">Tier Lists</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/tier-list">Community Tier List</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/news">Browse News Articles</a></li></ul></div>
+    <div><h4>Community</h4><ul>
+      <li><a href="https://www.mobafire.com/league-of-legends/community">Community Center</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/forum">Forums</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/questions">Questions &amp; Answers</a></li>
+      <li><a href="https://www.mobafire.com/league-of-legends/blog">Member Blogs</a></li></ul></div>
+    <div><h4>MFN</h4><ul>
+      <li><a href="https://www.wildriftfire.com/">WildRiftFire</a></li>
+      <li><a href="https://www.counterstats.net/">CounterStats</a></li>
+      <li><a href="https://www.runeterrafire.com/">RuneterraFire</a></li>
+      <li><a href="https://www.smitefire.com/">SmiteFire</a></li>
+      <li><a href="https://www.dotafire.com/">DOTAFire</a></li></ul></div>
+  </div>
+</nav>
+
+<div id="wrapper">
+  <div class="wrap-row-d">
+    <div class="mf-responsive__wrap">
+      <main class="mf-responsive__leftCol" id="main">
+        <div class="mf-breadcrumbs">
+          <a href="https://www.mobafire.com/">Home</a>
+          <span class="mf-breadcrumbs__sep">//</span>
+          <a href="https://www.mobafire.com/league-of-legends/news">News</a>
+          <span class="mf-breadcrumbs__sep">//</span>
+          <span class="mf-breadcrumbs__current">TFT Set 19 Prismatic Tour: All Traits</span>
+        </div>
+        <article class="mf-article">
+          <div class="mf-article__hero">
+            <div class="mf-article__hero__meta">
+              <div>
+                <h1 id="articleTitle">TFT Set 19 Prismatic Tour: All Traits</h1>
+                <div class="mf-article__byline">By: <a href="https://www.mobafire.com/profile/jovy-151165">Jovy</a> Published: <time datetime="2026-11-30">November 30, 2026 04:23 PM</time></div>
+              </div>
+              <div class="mf-article__share">
+                <span>Share</span>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=www.mobafire.com/league-of-legends/news/tft-set-19-all-traits" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h137.25V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.27c-30.81 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V480H400a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48z"/></svg></a>
+                <a href="https://twitter.com/intent/tweet?text=TFT+Set+19+Prismatic+Tour%3A+All+Traits%0Awww.mobafire.com/league-of-legends/news/tft-set-19-all-traits" target="_blank" rel="noopener" aria-label="Share on Twitter"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-48.9 158.8c.2 2.8.2 5.7.2 8.5 0 86.7-66 186.6-186.6 186.6-37.2 0-71.7-10.8-100.7-29.4 5.3.6 10.4.8 15.8.8 30.7 0 58.9-10.4 81.4-28-28.8-.6-53-19.5-61.3-45.5 10.1 1.5 19.2 1.5 29.6-1.2-30-6.1-52.5-32.5-52.5-64.4v-.8c8.7 4.9 18.9 7.9 29.6 8.3a65.447 65.447 0 0 1-29.2-54.6c0-12.2 3.2-23.4 8.9-33.1 32.3 39.8 80.8 65.8 135.2 68.6-9.3-44.5 24-80.6 64-80.6 18.9 0 35.9 7.9 47.9 20.7 14.8-2.8 29-8.3 41.6-15.8-4.9 15.2-15.2 28-28.8 36.1 13.2-1.4 26-5.1 37.8-10.2-8.9 13.1-20.1 24.7-32.9 34z"/></svg></a>
+                <a href="https://www.reddit.com/submit?url=www.mobafire.com/league-of-legends/news/tft-set-19-all-traits" target="_blank" rel="noopener" aria-label="Share on Reddit"><svg viewBox="0 0 448 512" aria-hidden="true"><rect x="0" y="32" width="448" height="448" rx="48" fill="currentColor"/><ellipse cx="224" cy="300" rx="130" ry="88" fill="#283449"/><circle cx="342" cy="232" r="30" fill="#283449"/><circle cx="106" cy="232" r="30" fill="#283449"/><circle cx="318" cy="128" r="24" fill="#283449"/><path d="M224 212l20-84 74 16" fill="none" stroke="#283449" stroke-width="16"/><circle cx="178" cy="288" r="18" fill="currentColor"/><circle cx="270" cy="288" r="18" fill="currentColor"/><path d="M172 340q52 30 104 0" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg></a>
+                <a href="https://www.mobafire.com/league-of-legends/news/tft-set-19-all-traits" class="copy" id="copyLink" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.2 1.2"/><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.2-1.2"/></svg></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="mf-article__content">
+            <div class="mf-article__intro">
+              <p>Check out the full list of Traits that will be featured in the upcoming TFT set, Prismatic Tour.</p>
+              <div class="mf-article__rule" role="presentation"></div>
+            </div>
+
+            <!-- Instaread inline player -->
+            <div class="ir-player" id="irInline" aria-label="Audio player">
+              <div class="ir-main">
+                <div class="ir-title">Listen to audio version of this article</div>
+                <div class="ir-row">
+                  <button class="ir-play" id="irPlay" aria-label="Play audio" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg></button>
+                  <div class="ir-wave" id="irWave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                </div>
+                <div class="ir-foot">
+                  <span class="ir-time" id="irTime">0:00 / 0:00</span>
+                  <span class="ir-mark"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAoCAYAAADt5povAAAClElEQVR4Xr2Xy6uOURTGfx+OWxmcEqFORmSIYkAKM0ZnJJ2/4JQSBmZMjQyUnMFJMfEHmCARpTBAJwMDt85AlNxK7peer7Vrf7v9vXvtc3bnqV1v72U9e6317LXW27v/5CULiUULSSYsSQgPA+PAP6DXYDPLgKvAdLCVergF2GsP/0CT9TfeeOqhHr4DzgDfG3ipKH0oEW4ArllY49DO5XolMAWcDKSphwrxW2AS+NEgh7L3pstDebEc2AP8akA4AjwAXg3zUDkcBY5a/rSB+UAhPQ9cH0aoJIv0W4FlcaTkLsjez/iF2oMvoqXAJ1u6DuQu1BBKYCI6AewH9lno32cKyFCkKh0GbUyhPmZHJuCKqfqyeTpwyHPweqiNPQVuZIzcBh5DX5FFeAmV/M/mZQ4Ktav2eglVVzcBqzNsq6Bfg38X3QM3oYytB05D/2wFqBucAjZ6Cb2iEVTqDgGbgVsWXnWW7TWFvoZQUJ52Aruig6+NuPIn1BBK8neArxGBSt8KYIeptFgKvYQSl0rUcWA2Ecda4C708ylxdcKr0oDcBsO9onc1Ki3BRdaSMAiqiNqQdsHlZUtCF1oSus5iS8I5hdT10XyQeqiRzhWaDHLf6d7AmJgSqplqUq6aUwxpdGTjC3Az3lxKqH+3czab5qpKLuS5eyLTfHsBeBYT5oyKUEaORA1XG9M9GUq9lw0ZV58MM81H4KytAfQ6fkjVVHcD6+yLMWBrZmYV2Qzw2vKvX4V7wItconMeBsiAVoD64ESms2t4UtdX/ovoIkyh9qP/Da108nZNbELtwZfMlSspWQOwmm+VjZqX5ZUa7CXgIHAAuGiN2e1hl2hSSERrgIfJg2123p4XE1g506QiCnjkIQr4D3GIkOA5FCuGAAAAAElFTkSuQmCC" alt="">Instaread</span>
+                </div>
+              </div>
+              <div class="ir-ad">
+                <span>Sponsored by</span>
+                <img src="data:image/jpeg;base64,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" width="420" height="128" alt="Netflix advertisement">
+              </div>
+            </div>
+
+            <div id="articleBody">
+<h2 id="set-19-overview" style="--hl:#314360"><span>Set 19 Overview</span></h2>
+<p>If you missed it, you can check out our brief overview of Set 19, Prismatic Tour, <a href="https://www.mobafire.com/league-of-legends/news/tft-set-19">by clicking right here</a>. But the tl;dr is: Unlocks are back, and music is <em>in.</em> Below you'll find a list of all of the new Traits that await you in Prismatic Tour, which includes 14 new Origin Traits, 15 Class Traits, and a whopping 21 brand new Unique Traits that only contain one single unit.</p>
+<h2 id="origin-traits" style="--hl:#4b3855"><span>Origin Traits</span></h2>
+<div class="traits">
+  <div class="trait"><h3>BEACH POP</h3><p>Instruments grant adjacent allies 2% Health regen every 3 seconds; Beach Pop units add Attack Speed and Mana.</p></div>
+  <div class="trait"><h3>CLASSICAL</h3><p>Captivate foes; +1% Damage Amp per 6 seconds of Captivate.</p></div>
+  <div class="trait"><h3>EDM</h3><p>Supercharges EDM Abilities.</p></div>
+  <div class="trait"><h3>GU FENG</h3><p>Stats scale with player level.</p></div>
+  <div class="trait"><h3>HEARTSTEEL</h3><p>Members give team bonuses.</p></div>
+  <div class="trait"><h3>HYPERPOP</h3><p>Health and Attack Speed; 3/6/12/40 Hype by star level after player combat, +1 per takedown.</p></div>
+  <div class="trait"><h3>ILLBEATS</h3><p>Mix Decibels for stats; the team gets 50%.</p></div>
+  <div class="trait"><h3>IONIC SPARK</h3><p>Health, plus fan gifts every 4 seconds.</p></div>
+  <div class="trait"><h3>JAZZ</h3><p>Health and Damage Amp per active non-unique trait.</p></div>
+  <div class="trait"><h3>K/DA</h3><p>Star-level songs grant power at combat start and after 8 seconds.</p></div>
+  <div class="trait"><h3>PENTAKILL</h3><p>AD and AP; early foes under 10% Health are executed into allied ghouls.</p></div>
+  <div class="trait"><h3>R&amp;B</h3><p>6% less Ability damage; Rell takes 70% of Mel's damage and heals 25% of Mel's output.</p></div>
+  <div class="trait"><h3>ROCK</h3><p>The Infernal Idol scales with Rock star levels.</p></div>
+  <div class="trait"><h3>TRUE DAMAGE</h3><p>Bling for A-Side wins or B-Side losses; cash in every 4 rounds.</p></div>
+</div>
+<h2 id="class-traits" style="--hl:#584164"><span>Class Traits</span></h2>
+<div class="traits">
+  <div class="trait"><h3>ARCANIST</h3><p>Team AP, more for Arcanists.</p></div>
+  <div class="trait"><h3>BODYGUARD</h3><p>15 team Armor and Magic Resist while one lives.</p></div>
+  <div class="trait"><h3>CHOREOGRAPHER</h3><p>Front 2 rows get Shield, others Damage Amp; double for Choreographers.</p></div>
+  <div class="trait"><h3>COLLAB</h3><p>8 hits inspire for AD and AP; 7 inspirations copy Collab units. Changes each game.</p></div>
+  <div class="trait"><h3>ENCORE</h3><p>Ability projectiles fire one weaker extra.</p></div>
+  <div class="trait"><h3>FRONTMAN</h3><p>100 team Health; Frontmen get more after casting.</p></div>
+  <div class="trait"><h3>HITMAKER</h3><p>12% Attack Damage; top-itemized become Big Shots.</p></div>
+  <div class="trait"><h3>JUGGERNAUT</h3><p>Durability grows with missing Health.</p></div>
+  <div class="trait"><h3>MANAGER</h3><p>Spotlight hex buffs its occupant every 5 seconds.</p></div>
+  <div class="trait"><h3>MYSTICAL INSTRUMENT</h3><p>Collect all five to unlock Baron Nashor.</p></div>
+  <div class="trait"><h3>PRODIGY</h3><p>1 team Mana Regen, more for Prodigies.</p></div>
+  <div class="trait"><h3>RENEGADE</h3><p>Precision and Critical Strike stats.</p></div>
+  <div class="trait"><h3>SLAYER</h3><p>Attack Speed and Omnivamp, up to 100% when hurt.</p></div>
+  <div class="trait"><h3>SWIFTSTRIKER</h3><p>10% team Attack Speed; Swiftstrikers stack it (2-second ticks, 5 max).</p></div>
+  <div class="trait"><h3>TRICKSHOT</h3><p>Hits bounce for diminishing damage.</p></div>
+</div>
+<h2 id="unique-traits" style="--hl:#314360"><span>Unique Traits</span></h2>
+<div class="traits">
+  <div class="trait"><h3>8-BIT</h3><p>Beat the damage high score (Miss Fortune counts triple) for prizes.</p></div>
+  <div class="trait"><h3>BEAT MAKER</h3><p>Rell mounts at 50% Health, healing fully over 1.5 seconds; then -45 max Mana, and each 3rd attack converts ?/?/500% of her resists into line magic damage.</p></div>
+  <div class="trait"><h3>BOY BAND</h3><p>Rakan gets 2 clones (50% Health, 30% damage) copying his items.</p></div>
+  <div class="trait"><h3>COMPOSER</h3><p>Instruments give 3% AP each (Malzahar double); 60000 damage and all 5 unlock Baron Nashor.</p></div>
+  <div class="trait"><h3>COUNTRY</h3><p>Alistar over 450 bonus Health gains 15% Durability.</p></div>
+  <div class="trait"><h3>DISCO</h3><p>0.8% max Health healing per second; 6 casts give 125% Attack Speed.</p></div>
+  <div class="trait"><h3>EMO</h3><p>Amumu gains 25/40/55 resists starting alone.</p></div>
+  <div class="trait"><h3>FREESTYLE</h3><p>Akali: A-Side gold, B-Side player health.</p></div>
+  <div class="trait"><h3>GOTH</h3><p>Zeri's first hit steals 8% Attack Damage.</p></div>
+  <div class="trait"><h3>HYPE MAN</h3><p>Extra Hype per 2500 Hyperpop damage dealt or taken.</p></div>
+  <div class="trait"><h3>INDIE</h3><p>Seraphine grants champions; 3-stars make her a Rising Star, 4 a Superstar.</p></div>
+  <div class="trait"><h3>MARIACHI</h3><p>Nidalee: Pounce Party above 75% Health, else Dance of Life; flees to Human form below 50%.</p></div>
+  <div class="trait"><h3>MELODIC HEART</h3><p>Gwen hides in Mist for 12 seconds; allies inside get 10% Durability.</p></div>
+  <div class="trait"><h3>ONE MONSTER BAND</h3><p>Baron Nashor fills 2 slots and steals 5% of enemy stats.</p></div>
+  <div class="trait"><h3>PRODUCER</h3><p>Sona borrows a band's trait; bonus AD and Attack Speed become AP.</p></div>
+  <div class="trait"><h3>RECORD MOGUL</h3><p>Contracts every 4 rounds: 5% Damage Amp, kills give Dr. Mundo 25 Health.</p></div>
+  <div class="trait"><h3>RISING STAR</h3><p>Seraphine's Indie stage.</p></div>
+  <div class="trait"><h3>SUPERSTAR</h3><p>Seraphine's final Indie stage.</p></div>
+  <div class="trait"><h3>SYNTHWAVE</h3><p>At 35% Health, a 6-second Shield worth 50% of healing taken.</p></div>
+  <div class="trait"><h3>TANGO</h3><p>Twisted Fate's partner gets 15% Attack Speed, 1% Burn and 33% Wound for 3 seconds.</p></div>
+  <div class="trait"><h3>WINDBLESSED</h3><p>Janna's tornado knocks up for 1.25/1.75/99 seconds.</p></div>
+</div>
+            </div>
+
+            <div class="mf-article__author">
+              <div class="mf-article__author__label">About the author</div>
+              <div class="mf-article__author__card">
+                <b>Jovy</b>
+                <p>MOBAFire writer covering League of Legends and TFT.</p>
+                <nav aria-label="Author links"><a href="https://www.mobafire.com/profile/jovy-151165">View profile</a><a href="https://www.mobafire.com/league-of-legends/news">More articles by Jovy</a></nav>
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <aside class="mf-responsive__rightCol" aria-label="Recent articles">
+        <div class="sidebar-module">
+          <h3>Recent Articles</h3>
+          <div class="sidebar-module__articles">
+            <a href="https://www.mobafire.com/league-of-legends/news/skin-sale-30-11"><small>News</small>League of Legends Champion &amp; Skin Sale: November 30 to December 7</a>
+            <a href="https://www.mobafire.com/league-of-legends/news/tft-set-19"><small>News</small>TFT Set 19 Prismatic Tour Overview</a>
+            <a href="https://www.mobafire.com/league-of-legends/news/league-of-legends-champion-amp-skin-sale-november-23-to-november-30"><small>News</small>League of Legends Champion &amp; Skin Sale: November 23 to November 30</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <a class="foot-brand" href="https://www.mobafire.com/" aria-label="MOBAFire"><img src="data:image/png;base64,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" width="165" height="42" alt=""><span>MOBAFire</span></a>
+    <p class="foot-copy">© 2026 Instaread Demo Factory — Original layout built for demonstration purposes only.</p>
+  </div>
+</footer>
+
+<!-- Floating player -->
+<div class="fp" id="fp" aria-label="Floating audio player" aria-hidden="true">
+  <button class="fp-play" id="fpPlay" aria-label="Play audio" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg></button>
+  <div class="fp-mid">
+    <div class="fp-top">
+      <span class="fp-label">Now playing</span>
+      <div class="fp-mq" id="fpMq"><span id="fpMqText">TFT Set 19 Prismatic Tour: All Traits</span></div>
+    </div>
+    <div class="fp-bot">
+      <div class="fp-track" id="fpTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fp-fill" id="fpFill"></div><div class="fp-knob" id="fpKnob"></div></div>
+      <span class="fp-time" id="fpTime">0:00 / 0:00</span>
+    </div>
+  </div>
+  <button class="fp-skip" id="fpBack" aria-label="Back 15 seconds">−15</button>
+  <button class="fp-skip" id="fpFwd" aria-label="Forward 15 seconds">+15</button>
+  <button class="fp-close" id="fpClose" aria-label="Close player"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+</div>
+
+<div class="demo-badge" id="demoBadge">VISUAL DEMO ONLY - NO AUDIO</div>
+
+<script>
+(function(){
+  var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2.2v11.6c0 .6.7 1 1.2.7l9-5.8c.5-.3.5-1 0-1.3l-9-5.9C4.7 1.2 4 1.6 4 2.2z"/></svg>', PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>';
+  var root=document.documentElement;
+  var stack=document.getElementById('topStack');
+
+  /* ---- sticky stack height ---- */
+  function setStack(){ root.style.setProperty('--stack-h', stack.offsetHeight+'px'); }
+  setStack();
+  if (window.ResizeObserver) new ResizeObserver(setStack).observe(stack); else window.addEventListener('resize',setStack);
+
+  /* ---- full menu (desktop "Full Menu" + mobile burger share one panel) ---- */
+  var menu=document.getElementById('fullMenu'), mBtns=[document.getElementById('fullBtn'),document.getElementById('mobBtn')];
+  function setMenu(open){ menu.hidden=!open; mBtns.forEach(function(b){ b.setAttribute('aria-expanded',open?'true':'false'); }); document.body.style.overflow=open?'hidden':''; }
+  mBtns.forEach(function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); setMenu(menu.hidden); }); });
+  document.addEventListener('click',function(e){ if(!menu.hidden && !e.target.closest('.mf-menu')) setMenu(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setMenu(false); });
+
+  /* ---- copy link ---- */
+  var cl=document.getElementById('copyLink');
+  cl.addEventListener('click',function(e){
+    e.preventDefault();
+    var done=function(){ cl.classList.add('copied'); setTimeout(function(){cl.classList.remove('copied');},2000); };
+    try{ navigator.clipboard.writeText(cl.href).then(done,done); }catch(err){ done(); }
+  });
+
+  /* ---- simulated audio state ---- */
+  var words=1337;
+  var state={dur:Math.max(60,Math.round(words/155*60)), t:0, playing:false, last:0};
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+
+  /* ---- waveform ---- */
+  var wave=document.getElementById('irWave'), bars=[], heights=[];
+  var seed=20261130; function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+  for(var i=0;i<400;i++){
+    var env=0.55+0.45*Math.sin(i*0.21)*Math.sin(i*0.047+1.3);
+    var h=0.18+0.82*Math.min(1,Math.max(0, env*(0.45+0.75*rnd())));
+    heights.push(h);
+  }
+  function buildWave(){
+    var w=wave.clientWidth; if(!w) return;
+    var n=Math.floor((w+3)/5);
+    if(n===bars.length) return;
+    wave.textContent=''; bars=[];
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<n;i++){
+      var b=document.createElement('span'); b.className='ir-bar';
+      b.style.left=(i*5)+'px'; b.style.height=Math.round(heights[i%heights.length]*40)+'px';
+      frag.appendChild(b); bars.push(b);
+    }
+    wave.appendChild(frag); render();
+  }
+  if (window.ResizeObserver) new ResizeObserver(buildWave).observe(wave); else window.addEventListener('resize',buildWave);
+
+  var playBtns=[].slice.call(document.querySelectorAll('[data-play]'));
+  var irTime=document.getElementById('irTime'), fpTime=document.getElementById('fpTime');
+  var fpFill=document.getElementById('fpFill'), fpKnob=document.getElementById('fpKnob'), fpTrack=document.getElementById('fpTrack');
+  var lastPlaying=null;
+  function render(){
+    var p=state.t/state.dur, n=bars.length, on=Math.round(p*n);
+    for(var i=0;i<n;i++){
+      bars[i].classList.toggle('on', i<on);
+      bars[i].classList.toggle('live', state.playing && i>=on-3 && i<on);
+    }
+    var txt=fmt(state.t)+' / '+fmt(state.dur);
+    irTime.textContent=txt; fpTime.textContent=txt;
+    fpFill.style.width=(p*100)+'%'; fpKnob.style.left=(p*100)+'%';
+    var pct=Math.round(p*100); wave.setAttribute('aria-valuenow',pct); fpTrack.setAttribute('aria-valuenow',pct);
+    if(lastPlaying!==state.playing){
+      lastPlaying=state.playing;
+      playBtns.forEach(function(b){ b.innerHTML=state.playing?PAUSE:PLAY; b.setAttribute('aria-label',state.playing?'Pause audio':'Play audio'); });
+    }
+  }
+  function tick(now){
+    if(!state.playing) return;
+    state.t+= (now-state.last)/1000; state.last=now;
+    if(state.t>=state.dur){ state.t=0; state.playing=false; }
+    render();
+    if(state.playing) requestAnimationFrame(tick);
+  }
+  function setPlaying(on){
+    state.playing=on;
+    if(on){ closed=false; state.last=performance.now(); requestAnimationFrame(tick); }
+    render(); updateFloat();
+  }
+  playBtns.forEach(function(b){ b.addEventListener('click',function(){ setPlaying(!state.playing); }); });
+  function seek(t){ state.t=Math.min(state.dur-0.01,Math.max(0,t)); state.last=performance.now(); render(); }
+  document.getElementById('fpBack').addEventListener('click',function(){ seek(state.t-15); });
+  document.getElementById('fpFwd').addEventListener('click',function(){ seek(state.t+15); });
+
+  function scrub(el){
+    var drag=false;
+    function at(e){ var r=el.getBoundingClientRect(); seek((e.clientX-r.left)/r.width*state.dur); }
+    el.addEventListener('pointerdown',function(e){ drag=true; try{el.setPointerCapture(e.pointerId);}catch(_){} at(e); });
+    el.addEventListener('pointermove',function(e){ if(drag) at(e); });
+    el.addEventListener('pointerup',function(){ drag=false; });
+    el.addEventListener('pointercancel',function(){ drag=false; });
+    el.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){ seek(state.t+5); e.preventDefault(); }
+      else if(e.key==='ArrowLeft'){ seek(state.t-5); e.preventDefault(); }
+      else if(e.key===' '||e.key==='Enter'){ setPlaying(!state.playing); e.preventDefault(); }
+    });
+  }
+  scrub(wave); scrub(fpTrack);
+
+  /* ---- floating player ---- */
+  var fp=document.getElementById('fp'), inline=document.getElementById('irInline'), badge=document.getElementById('demoBadge');
+  var closed=false;
+  document.getElementById('fpClose').addEventListener('click',function(){ closed=true; setPlaying(false); });
+  function placeFloat(){
+    var vw=document.documentElement.clientWidth;
+    var w=fp.offsetWidth, left=(vw-w)/2, right=left+w;
+    var br=badge.getBoundingClientRect();
+    var gapBottom=window.innerHeight-br.bottom;
+    var bottom = right > br.left-8 ? (window.innerHeight-br.top)+10 : gapBottom;
+    root.style.setProperty('--fp-bottom', Math.round(bottom)+'px');
+  }
+  function updateFloat(){
+    var r=inline.getBoundingClientRect();
+    var show=!closed && r.bottom < stack.offsetHeight;
+    fp.classList.toggle('show',show);
+    fp.setAttribute('aria-hidden',show?'false':'true');
+    fp.inert=!show;
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ ticking=false; updateFloat(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ placeFloat(); updateFloat(); setMarquee(); });
+
+  /* ---- marquee headline ---- */
+  var mq=document.getElementById('fpMq'), mqt=document.getElementById('fpMqText');
+  function setMarquee(){
+    var over=mqt.scrollWidth-mq.clientWidth;
+    if(over>4){ mq.classList.add('scroll'); mq.style.setProperty('--mq-shift',(-over-8)+'px'); mq.style.setProperty('--mq-d',Math.max(5,over/18)+'s'); }
+    else mq.classList.remove('scroll');
+  }
+
+  placeFloat(); updateFloat(); render(); buildWave(); setMarquee();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setStack(); buildWave(); setMarquee(); placeFloat(); });
+})();
+</script>
